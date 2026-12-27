@@ -1,0 +1,301 @@
+id,file,category,title,compiler,status,compile_ms,run_ms,detail
+1,tests/t001.cpp,conteneurs,Histogramme flat_map + LCG,gcc,ok,2772,4,
+1,tests/t001.cpp,conteneurs,Histogramme flat_map + LCG,clang,ok,2841,4,
+1,tests/t001.cpp,conteneurs,Histogramme flat_map + LCG,ftlc,pass,22,2,oracle matched
+2,tests/t002.cpp,conteneurs,Crible flat_set + intersects,gcc,ok,2917,2,
+2,tests/t002.cpp,conteneurs,Crible flat_set + intersects,clang,ok,2830,2,
+2,tests/t002.cpp,conteneurs,Crible flat_set + intersects,ftlc,pass,34,0,oracle matched
+3,tests/t003.cpp,conteneurs,Tenseur 3D mdspan + contraction,gcc,ok,2682,2,
+3,tests/t003.cpp,conteneurs,Tenseur 3D mdspan + contraction,clang,ok,3000,3,
+3,tests/t003.cpp,conteneurs,Tenseur 3D mdspan + contraction,ftlc,pass,14,0,oracle matched
+4,tests/t004.cpp,conteneurs,Transposition mdspan layout_stride,gcc,ok,2727,2,
+4,tests/t004.cpp,conteneurs,Transposition mdspan layout_stride,clang,ok,2775,3,
+4,tests/t004.cpp,conteneurs,Transposition mdspan layout_stride,ftlc,pass,17,1,oracle matched
+5,tests/t005.cpp,conteneurs,Parseur std::expected monadique,gcc,ok,2668,3,
+5,tests/t005.cpp,conteneurs,Parseur std::expected monadique,clang,ok,2804,3,
+5,tests/t005.cpp,conteneurs,Parseur std::expected monadique,ftlc,pass,21,3,oracle matched
+6,tests/t006.cpp,conteneurs,Table de symboles expected + flat_map,gcc,ok,2908,3,
+6,tests/t006.cpp,conteneurs,Table de symboles expected + flat_map,clang,ok,2924,3,
+6,tests/t006.cpp,conteneurs,Table de symboles expected + flat_map,ftlc,pass,29,3,oracle matched
+7,tests/t007.cpp,conteneurs,Évaluateur d'AST std::variant,gcc,ok,2855,2,
+7,tests/t007.cpp,conteneurs,Évaluateur d'AST std::variant,clang,ok,2844,3,
+7,tests/t007.cpp,conteneurs,Évaluateur d'AST std::variant,ftlc,pass,23,0,oracle matched
+8,tests/t008.cpp,conteneurs,Chaîne std::optional and_then/transform,gcc,ok,2613,2,
+8,tests/t008.cpp,conteneurs,Chaîne std::optional and_then/transform,clang,ok,2756,2,
+8,tests/t008.cpp,conteneurs,Chaîne std::optional and_then/transform,ftlc,pass,23,1,oracle matched
+9,tests/t009.cpp,conteneurs,Fenêtres glissantes sur std::span,gcc,ok,2121,2,
+9,tests/t009.cpp,conteneurs,Fenêtres glissantes sur std::span,clang,ok,3671,3,
+9,tests/t009.cpp,conteneurs,Fenêtres glissantes sur std::span,ftlc,pass,27,3,oracle matched
+10,tests/t010.cpp,conteneurs,flat_multiset tri décroissant + ranges::to,gcc,ok,2496,3,
+10,tests/t010.cpp,conteneurs,flat_multiset tri décroissant + ranges::to,clang,ok,4058,3,
+10,tests/t010.cpp,conteneurs,flat_multiset tri décroissant + ranges::to,ftlc,pass,41,1,oracle matched
+11,tests/t011.cpp,ranges,Pipeline Collatz filter/transform/fold_left,gcc,ok,1998,2,
+11,tests/t011.cpp,ranges,Pipeline Collatz filter/transform/fold_left,clang,ok,3386,3,
+11,tests/t011.cpp,ranges,Pipeline Collatz filter/transform/fold_left,ftlc,pass,44,2,oracle matched
+12,tests/t012.cpp,ranges,Blocs views::chunk + fold_left par bloc,gcc,ok,2006,3,
+12,tests/t012.cpp,ranges,Blocs views::chunk + fold_left par bloc,clang,ok,3412,4,
+12,tests/t012.cpp,ranges,Blocs views::chunk + fold_left par bloc,ftlc,pass,39,2,oracle matched
+13,tests/t013.cpp,ranges,Moyennes mobiles views::sliding,gcc,ok,1831,3,
+13,tests/t013.cpp,ranges,Moyennes mobiles views::sliding,clang,ok,3762,3,
+13,tests/t013.cpp,ranges,Moyennes mobiles views::sliding,ftlc,pass,35,2,oracle matched
+14,tests/t014.cpp,ranges,Produit scalaire triple views::zip,gcc,ok,2697,2,
+14,tests/t014.cpp,ranges,Produit scalaire triple views::zip,clang,ok,5443,2,
+14,tests/t014.cpp,ranges,Produit scalaire triple views::zip,ftlc,pass,63,15,oracle matched
+15,tests/t015.cpp,ranges,Détection de plages views::chunk_by,gcc,ok,2033,2,
+15,tests/t015.cpp,ranges,Détection de plages views::chunk_by,clang,ok,3373,5,
+15,tests/t015.cpp,ranges,Détection de plages views::chunk_by,ftlc,pass,43,0,oracle matched
+16,tests/t016.cpp,ranges,Aplatissement views::join_with,gcc,ok,2152,2,
+16,tests/t016.cpp,ranges,Aplatissement views::join_with,clang,ok,3786,58,
+16,tests/t016.cpp,ranges,Aplatissement views::join_with,ftlc,pass,41,6,oracle matched
+17,tests/t017.cpp,ranges,Recherche grid views::cartesian_product,gcc,ok,3040,3,
+17,tests/t017.cpp,ranges,Recherche grid views::cartesian_product,clang,ok,4283,3,
+17,tests/t017.cpp,ranges,Recherche grid views::cartesian_product,ftlc,pass,159,1,oracle matched
+18,tests/t018.cpp,ranges,Sous-échantillonnage stride + reverse,gcc,ok,2899,2,
+18,tests/t018.cpp,ranges,Sous-échantillonnage stride + reverse,clang,ok,3997,2,
+18,tests/t018.cpp,ranges,Sous-échantillonnage stride + reverse,ftlc,pass,145,1,oracle matched
+19,tests/t019.cpp,ranges,Différences secondes views::adjacent<3>,gcc,ok,2764,2,
+19,tests/t019.cpp,ranges,Différences secondes views::adjacent<3>,clang,ok,4017,2,
+19,tests/t019.cpp,ranges,Différences secondes views::adjacent<3>,ftlc,pass,139,1,oracle matched
+20,tests/t020.cpp,ranges,Pipeline ranges::to map + vues composées,gcc,ok,2748,3,
+20,tests/t020.cpp,ranges,Pipeline ranges::to map + vues composées,clang,ok,3619,2,
+20,tests/t020.cpp,ranges,Pipeline ranges::to map + vues composées,ftlc,pass,93,1,oracle matched
+21,tests/t021.cpp,algorithmes,Tri ranges avec projections,gcc,ok,2653,4,
+21,tests/t021.cpp,algorithmes,Tri ranges avec projections,clang,ok,3779,8,
+21,tests/t021.cpp,algorithmes,Tri ranges avec projections,ftlc,pass,40,0,oracle matched
+22,tests/t022.cpp,algorithmes,Médiane ranges::nth_element,gcc,ok,2514,3,
+22,tests/t022.cpp,algorithmes,Médiane ranges::nth_element,clang,ok,3323,4,
+22,tests/t022.cpp,algorithmes,Médiane ranges::nth_element,ftlc,pass,66,0,oracle matched
+23,tests/t023.cpp,algorithmes,Opérations ensemblistes ranges,gcc,ok,2339,3,
+23,tests/t023.cpp,algorithmes,Opérations ensemblistes ranges,clang,ok,3549,3,
+23,tests/t023.cpp,algorithmes,Opérations ensemblistes ranges,ftlc,pass,64,12,oracle matched
+24,tests/t024.cpp,algorithmes,Rotation et décalages ranges,gcc,ok,2565,2,
+24,tests/t024.cpp,algorithmes,Rotation et décalages ranges,clang,ok,3277,3,
+24,tests/t024.cpp,algorithmes,Rotation et décalages ranges,ftlc,pass,180,1,oracle matched
+25,tests/t025.cpp,algorithmes,Nettoyage remove/unique/erase,gcc,ok,3032,2,
+25,tests/t025.cpp,algorithmes,Nettoyage remove/unique/erase,clang,ok,3556,5,
+25,tests/t025.cpp,algorithmes,Nettoyage remove/unique/erase,ftlc,pass,106,4,oracle matched
+26,tests/t026.cpp,algorithmes,Recherche dichotomique ranges,gcc,ok,2919,2,
+26,tests/t026.cpp,algorithmes,Recherche dichotomique ranges,clang,ok,3891,2,
+26,tests/t026.cpp,algorithmes,Recherche dichotomique ranges,ftlc,pass,29,2,oracle matched
+27,tests/t027.cpp,algorithmes,minmax_element + projections,gcc,ok,2911,2,
+27,tests/t027.cpp,algorithmes,minmax_element + projections,clang,ok,3558,3,
+27,tests/t027.cpp,algorithmes,minmax_element + projections,ftlc,pass,61,2,oracle matched
+28,tests/t028.cpp,algorithmes,partial_sort + count_if + transform,gcc,ok,2693,3,
+28,tests/t028.cpp,algorithmes,partial_sort + count_if + transform,clang,ok,3632,4,
+28,tests/t028.cpp,algorithmes,partial_sort + count_if + transform,ftlc,pass,36,1,oracle matched
+29,tests/t029.cpp,algorithmes,copy_if + zip transformation,gcc,ok,3610,2,
+29,tests/t029.cpp,algorithmes,copy_if + zip transformation,clang,ok,3622,3,
+29,tests/t029.cpp,algorithmes,copy_if + zip transformation,ftlc,pass,47,1,oracle matched
+30,tests/t030.cpp,algorithmes,Préfixes/suffixes C++23 ranges,gcc,ok,2598,3,
+30,tests/t030.cpp,algorithmes,Préfixes/suffixes C++23 ranges,clang,ok,3542,1,
+30,tests/t030.cpp,algorithmes,Préfixes/suffixes C++23 ranges,ftlc,pass,78,1,oracle matched
+31,tests/t031.cpp,chaines,std::format largeur/précision/alignement,gcc,ok,3546,3,
+31,tests/t031.cpp,chaines,std::format largeur/précision/alignement,clang,ok,3376,3,
+31,tests/t031.cpp,chaines,std::format largeur/précision/alignement,ftlc,pass,43,3,oracle matched
+32,tests/t032.cpp,chaines,std::println multi-types,gcc,ok,3629,3,
+32,tests/t032.cpp,chaines,std::println multi-types,clang,ok,4308,2,
+32,tests/t032.cpp,chaines,std::println multi-types,ftlc,pass,34,3,oracle matched
+33,tests/t033.cpp,chaines,resize_and_overwrite C++23,gcc,ok,2152,4,
+33,tests/t033.cpp,chaines,resize_and_overwrite C++23,clang,ok,3606,2,
+33,tests/t033.cpp,chaines,resize_and_overwrite C++23,ftlc,pass,43,0,oracle matched
+34,tests/t034.cpp,chaines,Allers-retours std::to_chars/from_chars,gcc,ok,2073,4,
+34,tests/t034.cpp,chaines,Allers-retours std::to_chars/from_chars,clang,ok,3777,4,
+34,tests/t034.cpp,chaines,Allers-retours std::to_chars/from_chars,ftlc,pass,30,1,oracle matched
+35,tests/t035.cpp,chaines,ranges::to<std::string> depuis vues,gcc,ok,2456,6,
+35,tests/t035.cpp,chaines,ranges::to<std::string> depuis vues,clang,ok,3205,4,
+35,tests/t035.cpp,chaines,ranges::to<std::string> depuis vues,ftlc,pass,72,1,oracle matched
+36,tests/t036.cpp,chaines,CSV views::split + join_with,gcc,ok,2735,2,
+36,tests/t036.cpp,chaines,CSV views::split + join_with,clang,ok,4488,1,
+36,tests/t036.cpp,chaines,CSV views::split + join_with,ftlc,pass,131,2,oracle matched
+37,tests/t037.cpp,chaines,format_string compilé + escape,gcc,ok,3331,3,
+37,tests/t037.cpp,chaines,format_string compilé + escape,clang,ok,4636,3,
+37,tests/t037.cpp,chaines,format_string compilé + escape,ftlc,pass,32,2,oracle matched
+38,tests/t038.cpp,chaines,std::string_view + views::join,gcc,ok,2574,2,
+38,tests/t038.cpp,chaines,std::string_view + views::join,clang,ok,3661,2,
+38,tests/t038.cpp,chaines,std::string_view + views::join,ftlc,pass,130,1,oracle matched
+39,tests/t039.cpp,chaines,Formatage personnalisé C++23,gcc,ok,2950,2,
+39,tests/t039.cpp,chaines,Formatage personnalisé C++23,clang,ok,3274,4,
+39,tests/t039.cpp,chaines,Formatage personnalisé C++23,ftlc,pass,109,2,oracle matched
+40,tests/t040.cpp,chaines,istringstream + std::format_to_n,gcc,ok,2912,3,
+40,tests/t040.cpp,chaines,istringstream + std::format_to_n,clang,ok,2891,2,
+40,tests/t040.cpp,chaines,istringstream + std::format_to_n,ftlc,pass,24,0,oracle matched
+41,tests/t041.cpp,concepts,Concepts contraints + surcharges,gcc,ok,1736,2,
+41,tests/t041.cpp,concepts,Concepts contraints + surcharges,clang,ok,3087,2,
+41,tests/t041.cpp,concepts,Concepts contraints + surcharges,ftlc,pass,19,2,oracle matched
+42,tests/t042.cpp,concepts,requires expressions composées + noexcept,gcc,ok,2462,2,
+42,tests/t042.cpp,concepts,requires expressions composées + noexcept,clang,ok,2855,2,
+42,tests/t042.cpp,concepts,requires expressions composées + noexcept,ftlc,pass,16,0,oracle matched
+43,tests/t043.cpp,concepts,Traits de types C++20/23 en static_assert,gcc,ok,2374,4,
+43,tests/t043.cpp,concepts,Traits de types C++20/23 en static_assert,clang,ok,2939,2,
+43,tests/t043.cpp,concepts,Traits de types C++20/23 en static_assert,ftlc,pass,16,2,oracle matched
+44,tests/t044.cpp,concepts,Dispatch conceptuel type_list,gcc,ok,1970,2,
+44,tests/t044.cpp,concepts,Dispatch conceptuel type_list,clang,ok,3565,2,
+44,tests/t044.cpp,concepts,Dispatch conceptuel type_list,ftlc,pass,12,0,oracle matched
+45,tests/t045.cpp,concepts,common_reference / type_identity,gcc,ok,1947,2,
+45,tests/t045.cpp,concepts,common_reference / type_identity,clang,ok,3553,2,
+45,tests/t045.cpp,concepts,common_reference / type_identity,ftlc,pass,18,0,oracle matched
+46,tests/t046.cpp,concepts,Concepts variadiques all_same/unique,gcc,ok,2038,3,
+46,tests/t046.cpp,concepts,Concepts variadiques all_same/unique,clang,ok,3456,4,
+46,tests/t046.cpp,concepts,Concepts variadiques all_same/unique,ftlc,pass,15,9,oracle matched
+47,tests/t047.cpp,concepts,std::is_scoped_enum + std::to_underlying,gcc,ok,2328,3,
+47,tests/t047.cpp,concepts,std::is_scoped_enum + std::to_underlying,clang,ok,2645,2,
+47,tests/t047.cpp,concepts,std::is_scoped_enum + std::to_underlying,ftlc,pass,16,0,oracle matched
+48,tests/t048.cpp,concepts,Contraintes sur types de rangs et dimensions,gcc,ok,2423,2,
+48,tests/t048.cpp,concepts,Contraintes sur types de rangs et dimensions,clang,ok,3196,3,
+48,tests/t048.cpp,concepts,Contraintes sur types de rangs et dimensions,ftlc,pass,94,0,oracle matched
+49,tests/t049.cpp,concepts,Subsumption de concepts (surcharge),gcc,ok,2304,3,
+49,tests/t049.cpp,concepts,Subsumption de concepts (surcharge),clang,ok,3258,4,
+49,tests/t049.cpp,concepts,Subsumption de concepts (surcharge),ftlc,pass,16,2,oracle matched
+50,tests/t050.cpp,concepts,Métaprogrammation integral_constant fold,gcc,ok,1805,11,
+50,tests/t050.cpp,concepts,Métaprogrammation integral_constant fold,clang,ok,3161,2,
+50,tests/t050.cpp,concepts,Métaprogrammation integral_constant fold,ftlc,pass,16,3,oracle matched
+51,tests/t051.cpp,templates,Lambda générique + fold sur packs,gcc,ok,1840,4,
+51,tests/t051.cpp,templates,Lambda générique + fold sur packs,clang,ok,3163,3,
+51,tests/t051.cpp,templates,Lambda générique + fold sur packs,ftlc,pass,19,1,oracle matched
+52,tests/t052.cpp,templates,Function templates abrégées auto,gcc,ok,2442,3,
+52,tests/t052.cpp,templates,Function templates abrégées auto,clang,ok,3228,2,
+52,tests/t052.cpp,templates,Function templates abrégées auto,ftlc,pass,18,0,oracle matched
+53,tests/t053.cpp,templates,Fold expressions gauche/droite + min/max,gcc,ok,2412,4,
+53,tests/t053.cpp,templates,Fold expressions gauche/droite + min/max,clang,ok,3260,4,
+53,tests/t053.cpp,templates,Fold expressions gauche/droite + min/max,ftlc,pass,13,0,oracle matched
+54,tests/t054.cpp,templates,NTTP structuré + tableau constexpr,gcc,ok,2558,3,
+54,tests/t054.cpp,templates,NTTP structuré + tableau constexpr,clang,ok,3116,2,
+54,tests/t054.cpp,templates,NTTP structuré + tableau constexpr,ftlc,pass,54,20,oracle matched
+55,tests/t055.cpp,templates,Template-template + constexpr if,gcc,ok,2728,2,
+55,tests/t055.cpp,templates,Template-template + constexpr if,clang,ok,3031,3,
+55,tests/t055.cpp,templates,Template-template + constexpr if,ftlc,pass,33,0,oracle matched
+56,tests/t056.cpp,templates,Lambda template explicite + init-capture,gcc,ok,2129,4,
+56,tests/t056.cpp,templates,Lambda template explicite + init-capture,clang,ok,2835,4,
+56,tests/t056.cpp,templates,Lambda template explicite + init-capture,ftlc,pass,37,1,oracle matched
+57,tests/t057.cpp,templates,Récursion de lambda (self parameter C++23),gcc,ok,2491,3,
+57,tests/t057.cpp,templates,Récursion de lambda (self parameter C++23),clang,ok,3151,3,
+57,tests/t057.cpp,templates,Récursion de lambda (self parameter C++23),ftlc,pass,14,2,oracle matched
+58,tests/t058.cpp,templates,Alias templates + SFINAE-free concepts,gcc,ok,2404,3,
+58,tests/t058.cpp,templates,Alias templates + SFINAE-free concepts,clang,ok,3137,8,
+58,tests/t058.cpp,templates,Alias templates + SFINAE-free concepts,ftlc,pass,41,3,oracle matched
+59,tests/t059.cpp,templates,CRTP mixin variadique,gcc,ok,2362,3,
+59,tests/t059.cpp,templates,CRTP mixin variadique,clang,ok,2838,3,
+59,tests/t059.cpp,templates,CRTP mixin variadique,ftlc,pass,16,1,oracle matched
+60,tests/t060.cpp,templates,NTTP tableau + structured bindings,gcc,ok,2416,4,
+60,tests/t060.cpp,templates,NTTP tableau + structured bindings,clang,ok,3263,2,
+60,tests/t060.cpp,templates,NTTP tableau + structured bindings,ftlc,pass,14,1,oracle matched
+61,tests/t061.cpp,constexpr,consteval + if consteval (C++23),gcc,ok,2439,2,
+61,tests/t061.cpp,constexpr,consteval + if consteval (C++23),clang,ok,3230,2,
+61,tests/t061.cpp,constexpr,consteval + if consteval (C++23),ftlc,pass,15,1,oracle matched
+62,tests/t062.cpp,constexpr,Tri constexpr + recherche binaire,gcc,ok,2445,4,
+62,tests/t062.cpp,constexpr,Tri constexpr + recherche binaire,clang,ok,3205,3,
+62,tests/t062.cpp,constexpr,Tri constexpr + recherche binaire,ftlc,pass,17,1,oracle matched
+63,tests/t063.cpp,constexpr,std::string constexpr + parseur,gcc,ok,2417,3,
+63,tests/t063.cpp,constexpr,std::string constexpr + parseur,clang,ok,3076,3,
+63,tests/t063.cpp,constexpr,std::string constexpr + parseur,ftlc,pass,30,2,oracle matched
+64,tests/t064.cpp,constexpr,Vecteur transient constexpr,gcc,ok,2588,3,
+64,tests/t064.cpp,constexpr,Vecteur transient constexpr,clang,ok,2999,4,
+64,tests/t064.cpp,constexpr,Vecteur transient constexpr,ftlc,pass,158,2,oracle matched
+65,tests/t065.cpp,constexpr,Mémoïsation consteval par template,gcc,ok,1774,2,
+65,tests/t065.cpp,constexpr,Mémoïsation consteval par template,clang,ok,3649,2,
+65,tests/t065.cpp,constexpr,Mémoïsation consteval par template,ftlc,pass,42,1,oracle matched
+66,tests/t066.cpp,constexpr,Table CRC32 constexpr + runtime,gcc,ok,2065,2,
+66,tests/t066.cpp,constexpr,Table CRC32 constexpr + runtime,clang,ok,3144,2,
+66,tests/t066.cpp,constexpr,Table CRC32 constexpr + runtime,ftlc,pass,22,0,oracle matched
+67,tests/t067.cpp,constexpr,Noyau numérique dual if consteval,gcc,ok,1834,2,
+67,tests/t067.cpp,constexpr,Noyau numérique dual if consteval,clang,ok,3011,3,
+67,tests/t067.cpp,constexpr,Noyau numérique dual if consteval,ftlc,pass,19,0,oracle matched
+68,tests/t068.cpp,constexpr,Produit matriciel constexpr,gcc,ok,2168,3,
+68,tests/t068.cpp,constexpr,Produit matriciel constexpr,clang,ok,3126,2,
+68,tests/t068.cpp,constexpr,Produit matriciel constexpr,ftlc,pass,16,0,oracle matched
+69,tests/t069.cpp,constexpr,constinit + constant initialization,gcc,ok,2218,2,
+69,tests/t069.cpp,constexpr,constinit + constant initialization,clang,ok,3484,3,
+69,tests/t069.cpp,constexpr,constinit + constant initialization,ftlc,pass,18,0,oracle matched
+70,tests/t070.cpp,constexpr,std::format compile-time en consteval,gcc,ok,3063,5,
+70,tests/t070.cpp,constexpr,std::format compile-time en consteval,clang,ok,2963,2,
+70,tests/t070.cpp,constexpr,std::format compile-time en consteval,ftlc,pass,30,1,oracle matched
+71,tests/t071.cpp,coroutines,Generator<T> co_yield + suspend_always,gcc,ok,2360,3,
+71,tests/t071.cpp,coroutines,Generator<T> co_yield + suspend_always,clang,ok,3075,3,
+71,tests/t071.cpp,coroutines,Generator<T> co_yield + suspend_always,ftlc,pass,24,2,oracle matched
+72,tests/t072.cpp,coroutines,Pipeline de générateurs co_await,gcc,ok,2245,4,
+72,tests/t072.cpp,coroutines,Pipeline de générateurs co_await,clang,ok,3078,4,
+72,tests/t072.cpp,coroutines,Pipeline de générateurs co_await,ftlc,pass,207,2,oracle matched
+73,tests/t073.cpp,coroutines,Co_await récursif sur sous-générateur,gcc,ok,2058,4,
+73,tests/t073.cpp,coroutines,Co_await récursif sur sous-générateur,clang,ok,3036,7,
+73,tests/t073.cpp,coroutines,Co_await récursif sur sous-générateur,ftlc,pass,157,12,oracle matched
+74,tests/t074.cpp,coroutines,Task<T> avec symmetric transfer,gcc,ok,2018,2,
+74,tests/t074.cpp,coroutines,Task<T> avec symmetric transfer,clang,ok,3150,3,
+74,tests/t074.cpp,coroutines,Task<T> avec symmetric transfer,ftlc,pass,152,2,oracle matched
+75,tests/t075.cpp,coroutines,Fibonacci paresseux par coroutine,gcc,ok,2067,2,
+75,tests/t075.cpp,coroutines,Fibonacci paresseux par coroutine,clang,ok,3087,5,
+75,tests/t075.cpp,coroutines,Fibonacci paresseux par coroutine,ftlc,pass,148,2,oracle matched
+76,tests/t076.cpp,coroutines,Générateur de nombres premiers,gcc,ok,2776,3,
+76,tests/t076.cpp,coroutines,Générateur de nombres premiers,clang,ok,3237,2,
+76,tests/t076.cpp,coroutines,Générateur de nombres premiers,ftlc,pass,31,1,oracle matched
+77,tests/t077.cpp,coroutines,Promise avec co_await personnalisé,gcc,ok,2461,3,
+77,tests/t077.cpp,coroutines,Promise avec co_await personnalisé,clang,ok,3279,3,
+77,tests/t077.cpp,coroutines,Promise avec co_await personnalisé,ftlc,pass,24,2,oracle matched
+78,tests/t078.cpp,coroutines,Diagonales de matrice par coroutine,gcc,ok,2567,4,
+78,tests/t078.cpp,coroutines,Diagonales de matrice par coroutine,clang,ok,3080,3,
+78,tests/t078.cpp,coroutines,Diagonales de matrice par coroutine,ftlc,pass,25,2,oracle matched
+79,tests/t079.cpp,coroutines,Fusion de deux générateurs triés,gcc,ok,2742,2,
+79,tests/t079.cpp,coroutines,Fusion de deux générateurs triés,clang,ok,3079,2,
+79,tests/t079.cpp,coroutines,Fusion de deux générateurs triés,ftlc,pass,30,2,oracle matched
+80,tests/t080.cpp,coroutines,Coroutine + co_await + co_return booléen,gcc,ok,2050,3,
+80,tests/t080.cpp,coroutines,Coroutine + co_await + co_return booléen,clang,ok,3007,4,
+80,tests/t080.cpp,coroutines,Coroutine + co_await + co_return booléen,ftlc,pass,24,2,oracle matched
+81,tests/t081.cpp,concurrence,std::jthread + réduction atomique,gcc,ok,3209,3,
+81,tests/t081.cpp,concurrence,std::jthread + réduction atomique,clang,ok,4422,4,
+81,tests/t081.cpp,concurrence,std::jthread + réduction atomique,ftlc,pass,40,3,oracle matched
+82,tests/t082.cpp,concurrence,std::latch synchronisation,gcc,ok,3054,4,
+82,tests/t082.cpp,concurrence,std::latch synchronisation,clang,ok,4254,3,
+82,tests/t082.cpp,concurrence,std::latch synchronisation,ftlc,pass,33,1,oracle matched
+83,tests/t083.cpp,concurrence,std::barrier avec completion function,gcc,ok,3134,8,
+83,tests/t083.cpp,concurrence,std::barrier avec completion function,clang,ok,4313,11,
+83,tests/t083.cpp,concurrence,std::barrier avec completion function,ftlc,pass,38,2,oracle matched
+84,tests/t084.cpp,concurrence,counting_semaphore producteur/consommateur,gcc,ok,3501,2,
+84,tests/t084.cpp,concurrence,counting_semaphore producteur/consommateur,clang,ok,4819,2,
+84,tests/t084.cpp,concurrence,counting_semaphore producteur/consommateur,ftlc,pass,39,1,oracle matched
+85,tests/t085.cpp,concurrence,scoped_lock sur table partagée,gcc,ok,3886,5,
+85,tests/t085.cpp,concurrence,scoped_lock sur table partagée,clang,ok,4491,6,
+85,tests/t085.cpp,concurrence,scoped_lock sur table partagée,ftlc,pass,45,4,oracle matched
+86,tests/t086.cpp,concurrence,compare_exchange CAS spinlock-free,gcc,ok,3568,4,
+86,tests/t086.cpp,concurrence,compare_exchange CAS spinlock-free,clang,ok,4617,4,
+86,tests/t086.cpp,concurrence,compare_exchange CAS spinlock-free,ftlc,pass,26,1,oracle matched
+87,tests/t087.cpp,concurrence,std::async map-reduce par blocs,gcc,ok,3840,4,
+87,tests/t087.cpp,concurrence,std::async map-reduce par blocs,clang,ok,4366,3,
+87,tests/t087.cpp,concurrence,std::async map-reduce par blocs,ftlc,pass,37,5,oracle matched
+88,tests/t088.cpp,concurrence,std::stop_token annulation coopérative,gcc,ok,3489,4,
+88,tests/t088.cpp,concurrence,std::stop_token annulation coopérative,clang,ok,4488,3,
+88,tests/t088.cpp,concurrence,std::stop_token annulation coopérative,ftlc,pass,33,1,oracle matched
+89,tests/t089.cpp,concurrence,Algorithme parallèle std::execution::par,gcc,ok,2836,45,
+89,tests/t089.cpp,concurrence,Algorithme parallèle std::execution::par,clang,ok,4171,7,
+89,tests/t089.cpp,concurrence,Algorithme parallèle std::execution::par,ftlc,pass,41,5,oracle matched
+90,tests/t090.cpp,concurrence,binary_semaphore ping-pong,gcc,ok,2646,15,
+90,tests/t090.cpp,concurrence,binary_semaphore ping-pong,clang,ok,4108,8,
+90,tests/t090.cpp,concurrence,binary_semaphore ping-pong,ftlc,pass,116,7,oracle matched
+91,tests/t091.cpp,numerique,bit_cast + popcount + countl_zero,gcc,ok,2605,3,
+91,tests/t091.cpp,numerique,bit_cast + popcount + countl_zero,clang,ok,3690,4,
+91,tests/t091.cpp,numerique,bit_cast + popcount + countl_zero,ftlc,pass,96,2,oracle matched
+92,tests/t092.cpp,numerique,byteswap C++23 + hash endian-safe,gcc,ok,2510,2,
+92,tests/t092.cpp,numerique,byteswap C++23 + hash endian-safe,clang,ok,3149,2,
+92,tests/t092.cpp,numerique,byteswap C++23 + hash endian-safe,ftlc,pass,17,3,oracle matched
+93,tests/t093.cpp,numerique,gcd/lcm + rationnels réduits,gcc,ok,2585,2,
+93,tests/t093.cpp,numerique,gcd/lcm + rationnels réduits,clang,ok,3647,4,
+93,tests/t093.cpp,numerique,gcd/lcm + rationnels réduits,ftlc,pass,62,1,oracle matched
+94,tests/t094.cpp,numerique,std::numbers + hypot/lerp,gcc,ok,2535,2,
+94,tests/t094.cpp,numerique,std::numbers + hypot/lerp,clang,ok,4073,3,
+94,tests/t094.cpp,numerique,std::numbers + hypot/lerp,ftlc,pass,13,0,oracle matched
+95,tests/t095.cpp,numerique,Types flottants étendus C++23,gcc,ok,2609,3,
+95,tests/t095.cpp,numerique,Types flottants étendus C++23,clang,ok,3133,3,
+95,tests/t095.cpp,numerique,Types flottants étendus C++23,ftlc,pass,69,0,oracle matched
+96,tests/t096.cpp,numerique,Noyau BLAS + [[assume]] C++23,gcc,ok,2599,4,
+96,tests/t096.cpp,numerique,Noyau BLAS + [[assume]] C++23,clang,ok,3836,2,
+96,tests/t096.cpp,numerique,Noyau BLAS + [[assume]] C++23,ftlc,pass,11,0,oracle matched
+97,tests/t097.cpp,numerique,Arithmétique vérifiée cmp_less/greater,gcc,ok,2274,4,
+97,tests/t097.cpp,numerique,Arithmétique vérifiée cmp_less/greater,clang,ok,3092,2,
+97,tests/t097.cpp,numerique,Arithmétique vérifiée cmp_less/greater,ftlc,pass,11,0,oracle matched
+98,tests/t098.cpp,numerique,FFT radix-2 sur std::complex,gcc,ok,2417,3,
+98,tests/t098.cpp,numerique,FFT radix-2 sur std::complex,clang,ok,3384,1,
+98,tests/t098.cpp,numerique,FFT radix-2 sur std::complex,ftlc,pass,87,0,oracle matched
+99,tests/t099.cpp,numerique,mt19937_64 + distribution déterministe,gcc,ok,2473,3,
+99,tests/t099.cpp,numerique,mt19937_64 + distribution déterministe,clang,ok,3160,2,
+99,tests/t099.cpp,numerique,mt19937_64 + distribution déterministe,ftlc,pass,32,1,oracle matched
+100,tests/t100.cpp,numerique,Élimination gaussienne + pivot partiel,gcc,ok,2015,3,
+100,tests/t100.cpp,numerique,Élimination gaussienne + pivot partiel,clang,ok,1620,1,
+100,tests/t100.cpp,numerique,Élimination gaussienne + pivot partiel,ftlc,pass,8,0,oracle matched

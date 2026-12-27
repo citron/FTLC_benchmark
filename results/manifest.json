@@ -1,0 +1,1204 @@
+[
+  {
+    "id": 1,
+    "file": "tests/t001.cpp",
+    "title": "Histogramme flat_map + LCG",
+    "category": "conteneurs",
+    "features": [
+      "std::flat_map",
+      "contains",
+      "structured bindings"
+    ],
+    "lines": 46
+  },
+  {
+    "id": 2,
+    "file": "tests/t002.cpp",
+    "title": "Crible flat_set + intersects",
+    "category": "conteneurs",
+    "features": [
+      "std::flat_set",
+      "ranges::contains",
+      "set algorithms"
+    ],
+    "lines": 49
+  },
+  {
+    "id": 3,
+    "file": "tests/t003.cpp",
+    "title": "Tenseur 3D mdspan + contraction",
+    "category": "conteneurs",
+    "features": [
+      "std::mdspan",
+      "std::extents",
+      "layout_left"
+    ],
+    "lines": 49
+  },
+  {
+    "id": 4,
+    "file": "tests/t004.cpp",
+    "title": "Transposition mdspan layout_stride",
+    "category": "conteneurs",
+    "features": [
+      "std::mdspan",
+      "std::layout_stride",
+      "std::dynamic_extent"
+    ],
+    "lines": 48
+  },
+  {
+    "id": 5,
+    "file": "tests/t005.cpp",
+    "title": "Parseur std::expected monadique",
+    "category": "conteneurs",
+    "features": [
+      "std::expected",
+      "and_then",
+      "transform",
+      "or_else"
+    ],
+    "lines": 60
+  },
+  {
+    "id": 6,
+    "file": "tests/t006.cpp",
+    "title": "Table de symboles expected + flat_map",
+    "category": "conteneurs",
+    "features": [
+      "std::expected",
+      "std::flat_map",
+      "insert_or_assign"
+    ],
+    "lines": 55
+  },
+  {
+    "id": 7,
+    "file": "tests/t007.cpp",
+    "title": "Évaluateur d'AST std::variant",
+    "category": "conteneurs",
+    "features": [
+      "std::variant",
+      "std::visit",
+      "recursive wrapper"
+    ],
+    "lines": 62
+  },
+  {
+    "id": 8,
+    "file": "tests/t008.cpp",
+    "title": "Chaîne std::optional and_then/transform",
+    "category": "conteneurs",
+    "features": [
+      "std::optional",
+      "and_then",
+      "transform",
+      "value_or"
+    ],
+    "lines": 50
+  },
+  {
+    "id": 9,
+    "file": "tests/t009.cpp",
+    "title": "Fenêtres glissantes sur std::span",
+    "category": "conteneurs",
+    "features": [
+      "std::span",
+      "dynamic_extent",
+      "subspan"
+    ],
+    "lines": 47
+  },
+  {
+    "id": 10,
+    "file": "tests/t010.cpp",
+    "title": "flat_multiset tri décroissant + ranges::to",
+    "category": "conteneurs",
+    "features": [
+      "std::flat_multiset",
+      "std::greater",
+      "ranges::to"
+    ],
+    "lines": 45
+  },
+  {
+    "id": 11,
+    "file": "tests/t011.cpp",
+    "title": "Pipeline Collatz filter/transform/fold_left",
+    "category": "ranges",
+    "features": [
+      "views::filter",
+      "views::transform",
+      "ranges::fold_left"
+    ],
+    "lines": 41
+  },
+  {
+    "id": 12,
+    "file": "tests/t012.cpp",
+    "title": "Blocs views::chunk + fold_left par bloc",
+    "category": "ranges",
+    "features": [
+      "views::chunk",
+      "views::transform",
+      "ranges::fold_left"
+    ],
+    "lines": 40
+  },
+  {
+    "id": 13,
+    "file": "tests/t013.cpp",
+    "title": "Moyennes mobiles views::sliding",
+    "category": "ranges",
+    "features": [
+      "views::sliding",
+      "views::transform",
+      "ranges::fold_left"
+    ],
+    "lines": 40
+  },
+  {
+    "id": 14,
+    "file": "tests/t014.cpp",
+    "title": "Produit scalaire triple views::zip",
+    "category": "ranges",
+    "features": [
+      "views::zip",
+      "views::transform",
+      "structured bindings"
+    ],
+    "lines": 42
+  },
+  {
+    "id": 15,
+    "file": "tests/t015.cpp",
+    "title": "Détection de plages views::chunk_by",
+    "category": "ranges",
+    "features": [
+      "views::chunk_by",
+      "views::transform",
+      "ranges::distance"
+    ],
+    "lines": 40
+  },
+  {
+    "id": 16,
+    "file": "tests/t016.cpp",
+    "title": "Aplatissement views::join_with",
+    "category": "ranges",
+    "features": [
+      "views::join_with",
+      "views::transform",
+      "views::iota"
+    ],
+    "lines": 39
+  },
+  {
+    "id": 17,
+    "file": "tests/t017.cpp",
+    "title": "Recherche grid views::cartesian_product",
+    "category": "ranges",
+    "features": [
+      "views::cartesian_product",
+      "views::filter",
+      "ranges::fold_left"
+    ],
+    "lines": 43
+  },
+  {
+    "id": 18,
+    "file": "tests/t018.cpp",
+    "title": "Sous-échantillonnage stride + reverse",
+    "category": "ranges",
+    "features": [
+      "views::stride",
+      "views::reverse",
+      "views::take"
+    ],
+    "lines": 38
+  },
+  {
+    "id": 19,
+    "file": "tests/t019.cpp",
+    "title": "Différences secondes views::adjacent<3>",
+    "category": "ranges",
+    "features": [
+      "views::adjacent<3>",
+      "views::transform"
+    ],
+    "lines": 41
+  },
+  {
+    "id": 20,
+    "file": "tests/t020.cpp",
+    "title": "Pipeline ranges::to map + vues composées",
+    "category": "ranges",
+    "features": [
+      "ranges::to<std::map>",
+      "views::common",
+      "views::transform"
+    ],
+    "lines": 39
+  },
+  {
+    "id": 21,
+    "file": "tests/t021.cpp",
+    "title": "Tri ranges avec projections",
+    "category": "algorithmes",
+    "features": [
+      "ranges::sort",
+      "ranges::stable_sort",
+      "projections"
+    ],
+    "lines": 40
+  },
+  {
+    "id": 22,
+    "file": "tests/t022.cpp",
+    "title": "Médiane ranges::nth_element",
+    "category": "algorithmes",
+    "features": [
+      "ranges::nth_element",
+      "ranges::is_sorted",
+      "ranges::minmax"
+    ],
+    "lines": 37
+  },
+  {
+    "id": 23,
+    "file": "tests/t023.cpp",
+    "title": "Opérations ensemblistes ranges",
+    "category": "algorithmes",
+    "features": [
+      "ranges::set_intersection",
+      "set_difference",
+      "set_union"
+    ],
+    "lines": 42
+  },
+  {
+    "id": 24,
+    "file": "tests/t024.cpp",
+    "title": "Rotation et décalages ranges",
+    "category": "algorithmes",
+    "features": [
+      "ranges::rotate",
+      "ranges::shift_left",
+      "ranges::shift_right"
+    ],
+    "lines": 36
+  },
+  {
+    "id": 25,
+    "file": "tests/t025.cpp",
+    "title": "Nettoyage remove/unique/erase",
+    "category": "algorithmes",
+    "features": [
+      "ranges::remove",
+      "ranges::unique",
+      "ranges::remove_if"
+    ],
+    "lines": 37
+  },
+  {
+    "id": 26,
+    "file": "tests/t026.cpp",
+    "title": "Recherche dichotomique ranges",
+    "category": "algorithmes",
+    "features": [
+      "ranges::lower_bound",
+      "upper_bound",
+      "equal_range",
+      "binary_search"
+    ],
+    "lines": 42
+  },
+  {
+    "id": 27,
+    "file": "tests/t027.cpp",
+    "title": "minmax_element + projections",
+    "category": "algorithmes",
+    "features": [
+      "ranges::minmax_element",
+      "ranges::minmax",
+      "projections"
+    ],
+    "lines": 40
+  },
+  {
+    "id": 28,
+    "file": "tests/t028.cpp",
+    "title": "partial_sort + count_if + transform",
+    "category": "algorithmes",
+    "features": [
+      "ranges::partial_sort",
+      "ranges::count_if",
+      "ranges::transform"
+    ],
+    "lines": 37
+  },
+  {
+    "id": 29,
+    "file": "tests/t029.cpp",
+    "title": "copy_if + zip transformation",
+    "category": "algorithmes",
+    "features": [
+      "ranges::copy_if",
+      "views::zip",
+      "ranges::transform"
+    ],
+    "lines": 39
+  },
+  {
+    "id": 30,
+    "file": "tests/t030.cpp",
+    "title": "Préfixes/suffixes C++23 ranges",
+    "category": "algorithmes",
+    "features": [
+      "ranges::starts_with",
+      "ends_with",
+      "contains",
+      "find_last"
+    ],
+    "lines": 40
+  },
+  {
+    "id": 31,
+    "file": "tests/t031.cpp",
+    "title": "std::format largeur/précision/alignement",
+    "category": "chaines",
+    "features": [
+      "std::format",
+      "format specs",
+      "formatted_size"
+    ],
+    "lines": 39
+  },
+  {
+    "id": 32,
+    "file": "tests/t032.cpp",
+    "title": "std::println multi-types",
+    "category": "chaines",
+    "features": [
+      "std::println",
+      "std::format_string"
+    ],
+    "lines": 41
+  },
+  {
+    "id": 33,
+    "file": "tests/t033.cpp",
+    "title": "resize_and_overwrite C++23",
+    "category": "chaines",
+    "features": [
+      "std::string::resize_and_overwrite",
+      "charconv"
+    ],
+    "lines": 40
+  },
+  {
+    "id": 34,
+    "file": "tests/t034.cpp",
+    "title": "Allers-retours std::to_chars/from_chars",
+    "category": "chaines",
+    "features": [
+      "std::to_chars",
+      "std::from_chars",
+      "chars_format"
+    ],
+    "lines": 41
+  },
+  {
+    "id": 35,
+    "file": "tests/t035.cpp",
+    "title": "ranges::to<std::string> depuis vues",
+    "category": "chaines",
+    "features": [
+      "ranges::to<std::string>",
+      "views::transform",
+      "views::filter"
+    ],
+    "lines": 37
+  },
+  {
+    "id": 36,
+    "file": "tests/t036.cpp",
+    "title": "CSV views::split + join_with",
+    "category": "chaines",
+    "features": [
+      "views::split",
+      "views::join_with",
+      "views::transform"
+    ],
+    "lines": 46
+  },
+  {
+    "id": 37,
+    "file": "tests/t037.cpp",
+    "title": "format_string compilé + escape",
+    "category": "chaines",
+    "features": [
+      "std::format_string",
+      "std::vformat",
+      ":?"
+    ],
+    "lines": 37
+  },
+  {
+    "id": 38,
+    "file": "tests/t038.cpp",
+    "title": "std::string_view + views::join",
+    "category": "chaines",
+    "features": [
+      "std::string_view",
+      "views::join",
+      "views::transform"
+    ],
+    "lines": 37
+  },
+  {
+    "id": 39,
+    "file": "tests/t039.cpp",
+    "title": "Formatage personnalisé C++23",
+    "category": "chaines",
+    "features": [
+      "std::formatter",
+      "custom type",
+      "std::format"
+    ],
+    "lines": 43
+  },
+  {
+    "id": 40,
+    "file": "tests/t040.cpp",
+    "title": "istringstream + std::format_to_n",
+    "category": "chaines",
+    "features": [
+      "std::format_to_n",
+      "std::ostringstream",
+      "std::string_view"
+    ],
+    "lines": 40
+  },
+  {
+    "id": 41,
+    "file": "tests/t041.cpp",
+    "title": "Concepts contraints + surcharges",
+    "category": "concepts",
+    "features": [
+      "concept",
+      "requires",
+      "std::integral",
+      "std::ranges::range"
+    ],
+    "lines": 42
+  },
+  {
+    "id": 42,
+    "file": "tests/t042.cpp",
+    "title": "requires expressions composées + noexcept",
+    "category": "concepts",
+    "features": [
+      "requires expression",
+      "compound requirement",
+      "noexcept"
+    ],
+    "lines": 38
+  },
+  {
+    "id": 43,
+    "file": "tests/t043.cpp",
+    "title": "Traits de types C++20/23 en static_assert",
+    "category": "concepts",
+    "features": [
+      "std::same_as",
+      "derived_from",
+      "invocable",
+      "convertible_to"
+    ],
+    "lines": 37
+  },
+  {
+    "id": 44,
+    "file": "tests/t044.cpp",
+    "title": "Dispatch conceptuel type_list",
+    "category": "concepts",
+    "features": [
+      "concepts",
+      "if constexpr",
+      "type list"
+    ],
+    "lines": 44
+  },
+  {
+    "id": 45,
+    "file": "tests/t045.cpp",
+    "title": "common_reference / type_identity",
+    "category": "concepts",
+    "features": [
+      "std::type_identity_t",
+      "std::common_reference_t",
+      "std::remove_cvref_t"
+    ],
+    "lines": 39
+  },
+  {
+    "id": 46,
+    "file": "tests/t046.cpp",
+    "title": "Concepts variadiques all_same/unique",
+    "category": "concepts",
+    "features": [
+      "fold expressions",
+      "concepts",
+      "static_assert"
+    ],
+    "lines": 40
+  },
+  {
+    "id": 47,
+    "file": "tests/t047.cpp",
+    "title": "std::is_scoped_enum + std::to_underlying",
+    "category": "concepts",
+    "features": [
+      "std::is_scoped_enum",
+      "std::to_underlying",
+      "C++23"
+    ],
+    "lines": 39
+  },
+  {
+    "id": 48,
+    "file": "tests/t048.cpp",
+    "title": "Contraintes sur types de rangs et dimensions",
+    "category": "concepts",
+    "features": [
+      "std::rank",
+      "std::extent",
+      "std::is_bounded_array",
+      "requires"
+    ],
+    "lines": 39
+  },
+  {
+    "id": 49,
+    "file": "tests/t049.cpp",
+    "title": "Subsumption de concepts (surcharge)",
+    "category": "concepts",
+    "features": [
+      "concept subsumption",
+      "constrained overloads"
+    ],
+    "lines": 37
+  },
+  {
+    "id": 50,
+    "file": "tests/t050.cpp",
+    "title": "Métaprogrammation integral_constant fold",
+    "category": "concepts",
+    "features": [
+      "std::integral_constant",
+      "static_assert",
+      "compile-time fold"
+    ],
+    "lines": 39
+  },
+  {
+    "id": 51,
+    "file": "tests/t051.cpp",
+    "title": "Lambda générique + fold sur packs",
+    "category": "templates",
+    "features": [
+      "template lambda",
+      "variadic fold",
+      "auto params"
+    ],
+    "lines": 37
+  },
+  {
+    "id": 52,
+    "file": "tests/t052.cpp",
+    "title": "Function templates abrégées auto",
+    "category": "templates",
+    "features": [
+      "abbreviated function templates",
+      "concepts",
+      "auto parameter"
+    ],
+    "lines": 36
+  },
+  {
+    "id": 53,
+    "file": "tests/t053.cpp",
+    "title": "Fold expressions gauche/droite + min/max",
+    "category": "templates",
+    "features": [
+      "fold expressions",
+      "parameter packs",
+      "binary fold"
+    ],
+    "lines": 37
+  },
+  {
+    "id": 54,
+    "file": "tests/t054.cpp",
+    "title": "NTTP structuré + tableau constexpr",
+    "category": "templates",
+    "features": [
+      "class-type NTTP",
+      "std::array",
+      "constexpr"
+    ],
+    "lines": 39
+  },
+  {
+    "id": 55,
+    "file": "tests/t055.cpp",
+    "title": "Template-template + constexpr if",
+    "category": "templates",
+    "features": [
+      "template template parameter",
+      "if constexpr",
+      "containers"
+    ],
+    "lines": 36
+  },
+  {
+    "id": 56,
+    "file": "tests/t056.cpp",
+    "title": "Lambda template explicite + init-capture",
+    "category": "templates",
+    "features": [
+      "explicit template parameter list",
+      "init-capture",
+      "mutable"
+    ],
+    "lines": 35
+  },
+  {
+    "id": 57,
+    "file": "tests/t057.cpp",
+    "title": "Récursion de lambda (self parameter C++23)",
+    "category": "templates",
+    "features": [
+      "deducing self parameter",
+      "generic lambda",
+      "recursion"
+    ],
+    "lines": 39
+  },
+  {
+    "id": 58,
+    "file": "tests/t058.cpp",
+    "title": "Alias templates + SFINAE-free concepts",
+    "category": "templates",
+    "features": [
+      "alias templates",
+      "dependent types",
+      "type traits"
+    ],
+    "lines": 38
+  },
+  {
+    "id": 59,
+    "file": "tests/t059.cpp",
+    "title": "CRTP mixin variadique",
+    "category": "templates",
+    "features": [
+      "CRTP",
+      "variadic mixins",
+      "static_assert"
+    ],
+    "lines": 42
+  },
+  {
+    "id": 60,
+    "file": "tests/t060.cpp",
+    "title": "NTTP tableau + structured bindings",
+    "category": "templates",
+    "features": [
+      "std::array NTTP",
+      "structured bindings",
+      "template folding"
+    ],
+    "lines": 35
+  },
+  {
+    "id": 61,
+    "file": "tests/t061.cpp",
+    "title": "consteval + if consteval (C++23)",
+    "category": "constexpr",
+    "features": [
+      "consteval",
+      "if consteval",
+      "immediate functions"
+    ],
+    "lines": 44
+  },
+  {
+    "id": 62,
+    "file": "tests/t062.cpp",
+    "title": "Tri constexpr + recherche binaire",
+    "category": "constexpr",
+    "features": [
+      "constexpr std::array",
+      "constexpr sort",
+      "static_assert"
+    ],
+    "lines": 49
+  },
+  {
+    "id": 63,
+    "file": "tests/t063.cpp",
+    "title": "std::string constexpr + parseur",
+    "category": "constexpr",
+    "features": [
+      "constexpr std::string",
+      "constexpr parse",
+      "static_assert"
+    ],
+    "lines": 59
+  },
+  {
+    "id": 64,
+    "file": "tests/t064.cpp",
+    "title": "Vecteur transient constexpr",
+    "category": "constexpr",
+    "features": [
+      "constexpr std::vector",
+      "transient allocation",
+      "constexpr fold"
+    ],
+    "lines": 41
+  },
+  {
+    "id": 65,
+    "file": "tests/t065.cpp",
+    "title": "Mémoïsation consteval par template",
+    "category": "constexpr",
+    "features": [
+      "consteval",
+      "template memoization",
+      "static_assert"
+    ],
+    "lines": 39
+  },
+  {
+    "id": 66,
+    "file": "tests/t066.cpp",
+    "title": "Table CRC32 constexpr + runtime",
+    "category": "constexpr",
+    "features": [
+      "constexpr table",
+      "bit operations",
+      "static_assert"
+    ],
+    "lines": 48
+  },
+  {
+    "id": 67,
+    "file": "tests/t067.cpp",
+    "title": "Noyau numérique dual if consteval",
+    "category": "constexpr",
+    "features": [
+      "if consteval",
+      "consteval",
+      "runtime/compile-time parity"
+    ],
+    "lines": 45
+  },
+  {
+    "id": 68,
+    "file": "tests/t068.cpp",
+    "title": "Produit matriciel constexpr",
+    "category": "constexpr",
+    "features": [
+      "constexpr std::array",
+      "compile-time matrix",
+      "static_assert"
+    ],
+    "lines": 45
+  },
+  {
+    "id": 69,
+    "file": "tests/t069.cpp",
+    "title": "constinit + constant initialization",
+    "category": "constexpr",
+    "features": [
+      "constinit",
+      "constexpr",
+      "compile-time globals"
+    ],
+    "lines": 40
+  },
+  {
+    "id": 70,
+    "file": "tests/t070.cpp",
+    "title": "std::format compile-time en consteval",
+    "category": "constexpr",
+    "features": [
+      "consteval",
+      "std::formatted_size",
+      "std::format"
+    ],
+    "lines": 39
+  },
+  {
+    "id": 71,
+    "file": "tests/t071.cpp",
+    "title": "Generator<T> co_yield + suspend_always",
+    "category": "coroutines",
+    "features": [
+      "co_yield",
+      "coroutine promise",
+      "std::suspend_always"
+    ],
+    "lines": 66
+  },
+  {
+    "id": 72,
+    "file": "tests/t072.cpp",
+    "title": "Pipeline de générateurs co_await",
+    "category": "coroutines",
+    "features": [
+      "co_await",
+      "co_yield",
+      "coroutine composition"
+    ],
+    "lines": 66
+  },
+  {
+    "id": 73,
+    "file": "tests/t073.cpp",
+    "title": "Co_await récursif sur sous-générateur",
+    "category": "coroutines",
+    "features": [
+      "co_await",
+      "recursive coroutine",
+      "await_suspend"
+    ],
+    "lines": 75
+  },
+  {
+    "id": 74,
+    "file": "tests/t074.cpp",
+    "title": "Task<T> avec symmetric transfer",
+    "category": "coroutines",
+    "features": [
+      "co_return",
+      "symmetric transfer",
+      "promise continuation"
+    ],
+    "lines": 73
+  },
+  {
+    "id": 75,
+    "file": "tests/t075.cpp",
+    "title": "Fibonacci paresseux par coroutine",
+    "category": "coroutines",
+    "features": [
+      "co_yield",
+      "lazy sequence",
+      "ranges consumption"
+    ],
+    "lines": 67
+  },
+  {
+    "id": 76,
+    "file": "tests/t076.cpp",
+    "title": "Générateur de nombres premiers",
+    "category": "coroutines",
+    "features": [
+      "co_yield",
+      "coroutine + ranges::fold_left"
+    ],
+    "lines": 68
+  },
+  {
+    "id": 77,
+    "file": "tests/t077.cpp",
+    "title": "Promise avec co_await personnalisé",
+    "category": "coroutines",
+    "features": [
+      "custom awaitable",
+      "await_suspend",
+      "co_return"
+    ],
+    "lines": 57
+  },
+  {
+    "id": 78,
+    "file": "tests/t078.cpp",
+    "title": "Diagonales de matrice par coroutine",
+    "category": "coroutines",
+    "features": [
+      "co_yield",
+      "2D indexing",
+      "generator"
+    ],
+    "lines": 69
+  },
+  {
+    "id": 79,
+    "file": "tests/t079.cpp",
+    "title": "Fusion de deux générateurs triés",
+    "category": "coroutines",
+    "features": [
+      "co_yield",
+      "merge",
+      "coroutine state"
+    ],
+    "lines": 72
+  },
+  {
+    "id": 80,
+    "file": "tests/t080.cpp",
+    "title": "Coroutine + co_await + co_return booléen",
+    "category": "coroutines",
+    "features": [
+      "co_await",
+      "co_return",
+      "suspend_never"
+    ],
+    "lines": 59
+  },
+  {
+    "id": 81,
+    "file": "tests/t081.cpp",
+    "title": "std::jthread + réduction atomique",
+    "category": "concurrence",
+    "features": [
+      "std::jthread",
+      "std::atomic",
+      "deterministic reduction"
+    ],
+    "lines": 52
+  },
+  {
+    "id": 82,
+    "file": "tests/t082.cpp",
+    "title": "std::latch synchronisation",
+    "category": "concurrence",
+    "features": [
+      "std::latch",
+      "std::jthread",
+      "arrive_and_wait"
+    ],
+    "lines": 54
+  },
+  {
+    "id": 83,
+    "file": "tests/t083.cpp",
+    "title": "std::barrier avec completion function",
+    "category": "concurrence",
+    "features": [
+      "std::barrier",
+      "completion",
+      "jthread"
+    ],
+    "lines": 55
+  },
+  {
+    "id": 84,
+    "file": "tests/t084.cpp",
+    "title": "counting_semaphore producteur/consommateur",
+    "category": "concurrence",
+    "features": [
+      "std::counting_semaphore",
+      "std::mutex",
+      "jthread"
+    ],
+    "lines": 57
+  },
+  {
+    "id": 85,
+    "file": "tests/t085.cpp",
+    "title": "scoped_lock sur table partagée",
+    "category": "concurrence",
+    "features": [
+      "std::scoped_lock",
+      "std::mutex",
+      "std::jthread"
+    ],
+    "lines": 63
+  },
+  {
+    "id": 86,
+    "file": "tests/t086.cpp",
+    "title": "compare_exchange CAS spinlock-free",
+    "category": "concurrence",
+    "features": [
+      "std::atomic::compare_exchange_weak",
+      "fetch_add",
+      "jthread"
+    ],
+    "lines": 52
+  },
+  {
+    "id": 87,
+    "file": "tests/t087.cpp",
+    "title": "std::async map-reduce par blocs",
+    "category": "concurrence",
+    "features": [
+      "std::async",
+      "std::future",
+      "std::launch::async"
+    ],
+    "lines": 47
+  },
+  {
+    "id": 88,
+    "file": "tests/t088.cpp",
+    "title": "std::stop_token annulation coopérative",
+    "category": "concurrence",
+    "features": [
+      "std::stop_source",
+      "std::stop_token",
+      "jthread"
+    ],
+    "lines": 50
+  },
+  {
+    "id": 89,
+    "file": "tests/t089.cpp",
+    "title": "Algorithme parallèle std::execution::par",
+    "category": "concurrence",
+    "features": [
+      "std::execution::par",
+      "ranges::iota",
+      "transform_reduce"
+    ],
+    "lines": 46
+  },
+  {
+    "id": 90,
+    "file": "tests/t090.cpp",
+    "title": "binary_semaphore ping-pong",
+    "category": "concurrence",
+    "features": [
+      "std::binary_semaphore",
+      "jthread",
+      "handshake"
+    ],
+    "lines": 57
+  },
+  {
+    "id": 91,
+    "file": "tests/t091.cpp",
+    "title": "bit_cast + popcount + countl_zero",
+    "category": "numerique",
+    "features": [
+      "std::bit_cast",
+      "std::popcount",
+      "std::countl_zero"
+    ],
+    "lines": 39
+  },
+  {
+    "id": 92,
+    "file": "tests/t092.cpp",
+    "title": "byteswap C++23 + hash endian-safe",
+    "category": "numerique",
+    "features": [
+      "std::byteswap",
+      "rotl",
+      "C++23"
+    ],
+    "lines": 40
+  },
+  {
+    "id": 93,
+    "file": "tests/t093.cpp",
+    "title": "gcd/lcm + rationnels réduits",
+    "category": "numerique",
+    "features": [
+      "std::gcd",
+      "std::lcm",
+      "rational arithmetic"
+    ],
+    "lines": 42
+  },
+  {
+    "id": 94,
+    "file": "tests/t094.cpp",
+    "title": "std::numbers + hypot/lerp",
+    "category": "numerique",
+    "features": [
+      "std::numbers",
+      "std::hypot",
+      "std::lerp"
+    ],
+    "lines": 37
+  },
+  {
+    "id": 95,
+    "file": "tests/t095.cpp",
+    "title": "Types flottants étendus C++23",
+    "category": "numerique",
+    "features": [
+      "std::float32_t",
+      "std::float64_t",
+      "<stdfloat>"
+    ],
+    "lines": 67
+  },
+  {
+    "id": 96,
+    "file": "tests/t096.cpp",
+    "title": "Noyau BLAS + [[assume]] C++23",
+    "category": "numerique",
+    "features": [
+      "[[assume]]",
+      "std::span<double>",
+      "dot product"
+    ],
+    "lines": 48
+  },
+  {
+    "id": 97,
+    "file": "tests/t097.cpp",
+    "title": "Arithmétique vérifiée cmp_less/greater",
+    "category": "numerique",
+    "features": [
+      "std::cmp_less",
+      "std::cmp_greater",
+      "std::in_range"
+    ],
+    "lines": 48
+  },
+  {
+    "id": 98,
+    "file": "tests/t098.cpp",
+    "title": "FFT radix-2 sur std::complex",
+    "category": "numerique",
+    "features": [
+      "std::complex",
+      "std::numbers::pi",
+      "butterfly"
+    ],
+    "lines": 59
+  },
+  {
+    "id": 99,
+    "file": "tests/t099.cpp",
+    "title": "mt19937_64 + distribution déterministe",
+    "category": "numerique",
+    "features": [
+      "std::mt19937_64",
+      "uniform_int_distribution",
+      "statistics"
+    ],
+    "lines": 46
+  },
+  {
+    "id": 100,
+    "file": "tests/t100.cpp",
+    "title": "Élimination gaussienne + pivot partiel",
+    "category": "numerique",
+    "features": [
+      "dense linear solve",
+      "partial pivoting",
+      "std::span"
+    ],
+    "lines": 61
+  }
+]

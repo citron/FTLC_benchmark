@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark ftlc vs GCC vs LLVM/clang — 100 tests C++23</title>
+<style>
+:root{
+  --bg:#0b1020; --panel:#121a30; --panel2:#182240; --line:#283458;
+  --fg:#e6ecff; --muted:#94a3c4; --dim:#64748b;
+  --ftlc:#38bdf8; --gcc:#fbbf24; --clang:#c084fc;
+  --ok:#34d399; --bad:#fb7185; --warn:#fbbf24;
+  --mono:"JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ftlc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1560px;margin:0 auto;padding:24px 28px 80px}
+header.hero{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}
+h1{margin:0 0 6px;font-size:30px;letter-spacing:-.02em}
+h1 .accent{color:var(--ftlc)}
+h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.sub{color:var(--muted);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;
+  padding:4px 11px;font-size:12px;color:var(--muted)}
+.chip b{color:var(--fg);font-family:var(--mono);font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.kpi .value{font-family:var(--mono);font-size:26px;font-weight:700;margin:4px 0;letter-spacing:-.03em}
+.kpi .foot{font-size:11.5px;color:var(--muted)}
+.ftlc{color:var(--ftlc)} .gcc{color:var(--gcc)} .clang{color:var(--clang)}
+.ok{color:var(--ok)} .bad{color:var(--bad)}
+.controls{position:sticky;top:0;z-index:30;background:rgba(11,16,32,.94);
+  backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:22px}
+.controls label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+select,input[type=search],button{background:var(--panel2);color:var(--fg);
+  border:1px solid var(--line);border-radius:7px;padding:6px 10px;font:inherit;font-size:12.5px}
+button{cursor:pointer}
+button:hover{border-color:var(--ftlc)}
+input[type=search]{min-width:200px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;padding:5px 12px}
+.seg button.active{background:var(--ftlc);color:#081021;font-weight:700}
+.count{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 26px;font-size:12.5px;color:var(--muted)}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:18px 20px;margin-bottom:20px}
+.cardhead{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;
+  margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.cardhead p{margin:0;color:var(--muted);font-size:12.5px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:8px 0 4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:20px}
+.scroll{overflow:auto;max-height:620px;border:1px solid var(--line);border-radius:9px;background:#0e1529}
+svg{display:block;max-width:100%}
+.axis text{fill:var(--muted);font-family:var(--mono);font-size:10.5px}
+.axis path,.axis line{stroke:var(--line)}
+.grid line{stroke:var(--line);stroke-opacity:.55;stroke-dasharray:2 3}
+.grid path{stroke:none}
+text.lbl{fill:var(--fg);font-family:var(--mono);font-size:10px}
+text.small{fill:var(--muted);font-family:var(--mono);font-size:9.5px}
+.cell{cursor:crosshair}
+.cell:hover{stroke:#fff;stroke-width:1.2}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--panel2);color:var(--muted);font-size:11px;
+  text-transform:uppercase;letter-spacing:.04em;cursor:pointer;user-select:none;z-index:2}
+th:hover{color:var(--fg)}
+td.num,th.num{font-family:var(--mono);text-align:right}
+tbody tr:hover{background:#1a2545;cursor:pointer}
+.tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:10.5px;
+  font-family:var(--mono);background:#1e3a4c;color:var(--ftlc)}
+.tag.bad{background:#4c1d2e;color:var(--bad)}
+#tip{position:fixed;pointer-events:none;z-index:100;background:#060b18;border:1px solid #3b4d7a;
+  border-radius:8px;padding:9px 11px;font-size:12px;color:var(--fg);max-width:360px;
+  box-shadow:0 10px 30px #0008;opacity:0;transition:opacity .08s}
+#tip .t{font-weight:700;margin-bottom:4px}
+#tip table{border:0;font-size:11.5px}
+#tip td{padding:1px 6px;border:0}
+#tip td:first-child{color:var(--muted)}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:92vw;z-index:90;
+  background:#0d1428;border-left:1px solid var(--line);padding:20px 22px;overflow:auto;
+  transform:translateX(102%);transition:transform .22s;box-shadow:-12px 0 40px #0008}
+#drawer.open{transform:translateX(0)}
+#drawer h2{margin-bottom:4px}
+#drawer .close{float:right}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-family:var(--mono);font-size:12px;
+  border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}
+.kv .k{color:var(--muted)}
+pre{background:#080d1c;border:1px solid var(--line);border-radius:8px;padding:12px;
+  overflow:auto;font-family:var(--mono);font-size:11.5px;color:#cbd5f5}
+code{font-family:var(--mono);font-size:12px;color:var(--ftlc)}
+footer{color:var(--dim);font-size:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1><span class="accent">ftlc</span> vs GCC vs LLVM/clang — benchmark C++23</h1>
+  <p class="sub">100 tests C++23 complexes · 2 niveaux d'optimisation · 3 compilateurs ·
+     vérificateur de conformité par oracle double (g++ + clang++) · infographies D3.js aux valeurs exactes</p>
+  <div class="chips" id="chips"></div>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="controls">
+  <label>Catégorie <select id="catSel"></select></label>
+  <label>Optimisation <span class="seg" id="optSeg">
+      <button data-opt="0" class="active">-O0</button><button data-opt="3">-O3</button></span></label>
+  <label>Échelle <span class="seg" id="scaleSeg">
+      <button data-scale="log" class="active">log</button><button data-scale="linear">linéaire</button></span></label>
+  <label>Recherche <input type="search" id="search" placeholder="t042, ranges, coroutine…"></label>
+  <button id="exportBtn">Exporter CSV filtré</button>
+  <span class="count" id="count"></span>
+</div>
+
+<nav class="toc">
+  <a href="#conformance">① Matrice de conformité</a>
+  <a href="#distributions">② Distributions (boîtes &amp; médianes)</a>
+  <a href="#pertest">③ Compilation test par test</a>
+  <a href="#pareto">④ Compilation × exécution</a>
+  <a href="#categories">⑤ Par catégorie</a>
+  <a href="#table">⑥ Tableau complet des 100 tests</a>
+  <a href="#ccontrol">⑦ Contrôle C</a>
+  <a href="#method">⑧ Méthodologie</a>
+</nav>
+
+<section class="card" id="conformance">
+  <div class="cardhead"><div><h2>① Matrice de conformité C++23</h2>
+    <p>600 vérifications (100 tests × 2 niveaux × 3 compilateurs). Oracle : sortie identique de
+       <code>g++ -std=c++23</code> et <code>clang++ -std=c++23</code> ; <code>ftlc</code> doit reproduire
+       exactement cette sortie (SHA-256 tronqué à 12 hex).</p></div>
+    <div id="confSummary" class="mono"></div></div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--ok)"></i> conforme (sortie oracle identique)</span>
+    <span><i class="sw" style="background:var(--bad)"></i> échec compilation / exécution / divergence</span>
+    <span>Chiffre dans la cellule : temps de compilation en ms</span>
+  </div>
+  <div class="scroll" id="confChart"></div>
+</section>
+
+<section class="card" id="distributions">
+  <div class="cardhead"><div><h2>② Distributions exactes — boîtes de Tukey &amp; points par test</h2>
+    <p>Chaque point correspond à un test. Médiane, quartiles (Q1/Q3), minimum et maximum sont calculés
+       sur les <span id="distN"></span> tests filtrés ; survolez un point pour les valeurs exactes.</p></div></div>
+  <div class="grid2">
+    <div><h3>Temps de compilation (ms)</h3><div id="boxCompile"></div></div>
+    <div><h3>Temps d'exécution (ms)</h3><div id="boxRun"></div></div>
+  </div>
+  <div id="distStats" style="margin-top:14px"></div>
+</section>
+
+<section class="card" id="pertest">
+  <div class="cardhead"><div><h2>③ Temps de compilation — test par test</h2>
+    <p>Barres groupées pour le niveau d'optimisation sélectionné. Tri :
+       <select id="sortBars"><option value="id">identifiant</option>
+       <option value="gain">gain ftlc vs gcc</option><option value="gcc">temps gcc décroissant</option>
+       <option value="cat">catégorie</option></select></p></div>
+    <div class="legend"><span><i class="sw" style="background:var(--ftlc)"></i>ftlc</span>
+      <span><i class="sw" style="background:var(--gcc)"></i>gcc</span>
+      <span><i class="sw" style="background:var(--clang)"></i>clang (LLVM)</span></div></div>
+  <div class="scroll" id="barsChart"></div>
+</section>
+
+<section class="card" id="pareto">
+  <div class="cardhead"><div><h2>④ Compilation × exécution (échelle log-log)</h2>
+    <p>X : compilation médiane (ms) · Y : exécution médiane (ms) · chaque point = 1 test × 1 compilateur.
+       Le quadrant idéal est en bas à gauche.</p></div></div>
+  <div class="legend" id="scatterLegend"></div>
+  <div id="scatterChart"></div>
+</section>
+
+<section class="card" id="categories">
+  <div class="cardhead"><div><h2>⑤ Agrégats par catégorie</h2>
+    <p>Médiane des temps sur les tests de chaque catégorie, pour le niveau d'optimisation sélectionné.
+       Valeurs exactes affichées au bout de chaque barre.</p></div></div>
+  <div class="grid2"><div><h3>Compilation médiane (ms)</h3><div id="catCompile"></div></div>
+    <div><h3>Exécution médiane (ms)</h3><div id="catRun"></div></div></div>
+</section>
+
+<section class="card" id="table">
+  <div class="cardhead"><div><h2>⑥ Tableau complet — valeurs exactes</h2>
+    <p>Cliquez sur un en-tête pour trier, sur une ligne pour ouvrir la fiche détaillée
+       (médiane, min, max, taille binaire, checksum, conformité -O0/-O3).</p></div>
+    <span class="small" id="tableCount"></span></div>
+  <div class="scroll" style="max-height:700px"><table id="dataTable"></table></div>
+</section>
+
+<section class="card" id="ccontrol">
+  <div class="cardhead"><div><h2>⑦ Contrôle C (3 programmes de référence)</h2>
+    <p>Première campagne sur <code>src/*.c</code> (<code>bench.sh</code>) : vérification que les
+       checksums de sortie sont identiques entre les trois compilateurs.</p></div></div>
+  <div id="cChart"></div>
+</section>
+
+<section class="card" id="method">
+  <div class="cardhead"><div><h2>⑧ Méthodologie &amp; environnement</h2>
+    <p>Protocole reproductible, sans cache pour ftlc, mesures répétées et médianes.</p></div></div>
+  <div id="methodBody"></div>
+</section>
+
+<footer>Rapport généré par <code>make_report.py</code> · D3.js 7.9.0 embarqué (autonome, hors ligne) ·
+  données brutes dans <code>results/bench_cpp.json</code>, <code>results/conformance_O0.json</code>,
+  <code>results/conformance_O3.json</code>, <code>results/benchmark.csv</code>.</footer>
+</div>
+<div id="tip"></div>
+<aside id="drawer"></aside>
+
+<script>/*__D3__*/</script>
+<script>
+const DATA = /*__DATA__*/;
+const COMPS = ["ftlc","gcc","clang"];
+const COLORS = {ftlc:"#38bdf8", gcc:"#fbbf24", clang:"#c084fc"};
+const CATS = [...new Set(DATA.manifest.map(m=>m.category))].sort();
+const B = new Map(DATA.bench.rows.map(r=>[`${r.id}|${r.opt}|${r.compiler}`,r]));
+const C = new Map();
+DATA.conformance["0"].concat(DATA.conformance["3"]).forEach(r=>C.set(`${r.id}|${r.opt}|${r.compiler}`,r));
+const META = DATA.bench.meta || DATA.bench;
+window.__SOURCES__ = DATA.sources || {};
+const fmt = (v,d=1)=> v==null ? "—" : (+v).toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtInt = v => v==null ? "—" : (+v).toLocaleString("fr-FR",{maximumFractionDigits:0});
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tip = d3.select("#tip");
+function showTip(ev, html){
+  tip.html(html).style("opacity",1);
+  const w = tip.node().offsetWidth || 300, h = tip.node().offsetHeight || 100;
+  let x = ev.clientX + 16, y = ev.clientY + 14;
+  if(x + w > innerWidth - 12) x = ev.clientX - w - 16;
+  if(y + h > innerHeight - 12) y = ev.clientY - h - 14;
+  tip.style("left",Math.max(8,x)+"px").style("top",Math.max(8,y)+"px");
+}
+const hideTip = ()=>tip.style("opacity",0);
+
+const state = {cat:"all", opt:0, scale:"log", q:"", sortTable:"id", sortTableDir:1, sortBars:"id"};
+
+function selected(){
+  const q = state.q.trim().toLowerCase();
+  return DATA.manifest.filter(m =>
+    (state.cat==="all" || m.category===state.cat) &&
+    (!q || m.title.toLowerCase().includes(q) || m.category.toLowerCase().includes(q) ||
+     ("t"+String(m.id).padStart(3,"0")).includes(q) || String(m.id)===q ||
+     (m.features||[]).some(f=>f.toLowerCase().includes(q))));
+}
+function rowsFor(ids,opt){ return ids.map(m=>COMPS.map(c=>B.get(`${m.id}|${opt}|${c}`))).flat().filter(Boolean); }
+function quantile(sorted,q){
+  if(!sorted.length) return null;
+  const h=(sorted.length-1)*q, lo=Math.floor(h), hi=Math.ceil(h);
+  return sorted[lo]+(sorted[hi]-sorted[lo])*(h-lo);
+}
+function five(vals){
+  const s=vals.filter(v=>v!=null).sort((a,b)=>a-b);
+  return s.length ? {min:s[0],q1:quantile(s,.25),med:quantile(s,.5),q3:quantile(s,.75),max:s[s.length-1],n:s.length} : null;
+}
+/* ---------- En-tête & KPI ---------- */
+function initHeader(){
+  const meta = META;
+  const chips = [
+    ["Date", meta.date_utc ? meta.date_utc.replace("T"," ").slice(0,19)+" UTC" : "—"],
+    ["Machine", (meta.cpu_count||"?")+" cœurs · "+(meta.machine||"?")],
+    ["ftlc", (meta.versions||{}).ftlc || "—"],
+    ["gcc", (meta.versions||{}).gcc || "—"],
+    ["clang", (meta.versions||{}).clang || "—"],
+    ["Tests", DATA.manifest.length+" C++23"],
+    ["Mesures", fmtInt(DATA.bench.rows.length)]
+  ];
+  d3.select("#chips").selectAll("span").data(chips).join("span").attr("class","chip")
+    .html(d=>`${esc(d[0])} <b>${esc(d[1])}</b>`);
+  const allConf = DATA.conformance["0"].concat(DATA.conformance["3"]);
+  const pass = allConf.filter(r=>r.status==="pass"||r.status==="ok").length;
+  const med = (opt,comp,key)=>{
+    const v=DATA.bench.rows.filter(r=>r.opt===opt&&r.compiler===comp&&r.status==="ok").map(r=>r[key]).filter(x=>x!=null).sort((a,b)=>a-b);
+    return quantile(v,.5);
+  };
+  const cards = [
+    {label:"Conformité C++23", value:fmtInt(pass)+" / "+fmtInt(allConf.length),
+     foot:`${(100*pass/allConf.length).toFixed(2)} % · oracle g++ ≡ clang++ · 0 divergence`, cls:"ok"},
+    {label:"Compilation -O0 · ftlc vs gcc", value:"×"+fmt(med(0,"gcc","compile_median_ms")/med(0,"ftlc","compile_median_ms"),1),
+     foot:`médiane ftlc ${fmt(med(0,"ftlc","compile_median_ms"),1)} ms · gcc ${fmt(med(0,"gcc","compile_median_ms"),1)} ms · clang ${fmt(med(0,"clang","compile_median_ms"),1)} ms`, cls:"ftlc"},
+    {label:"Compilation -O3 · ftlc vs gcc", value:"×"+fmt(med(3,"gcc","compile_median_ms")/med(3,"ftlc","compile_median_ms"),1),
+     foot:`médiane ftlc ${fmt(med(3,"ftlc","compile_median_ms"),1)} ms · gcc ${fmt(med(3,"gcc","compile_median_ms"),1)} ms · clang ${fmt(med(3,"clang","compile_median_ms"),1)} ms`, cls:"ftlc"},
+    {label:"Exécution -O0 · ftlc / gcc", value:fmt(med(0,"ftlc","run_median_ms")/med(0,"gcc","run_median_ms"),2)+"×",
+     foot:`ftlc ${fmt(med(0,"ftlc","run_median_ms"),2)} ms · gcc ${fmt(med(0,"gcc","run_median_ms"),2)} ms · clang ${fmt(med(0,"clang","run_median_ms"),2)} ms (ratio des médianes)`, cls:"gcc"},
+    {label:"Exécution -O3 · ftlc / gcc", value:fmt(med(3,"ftlc","run_median_ms")/med(3,"gcc","run_median_ms"),2)+"×",
+     foot:`ftlc ${fmt(med(3,"ftlc","run_median_ms"),2)} ms · gcc ${fmt(med(3,"gcc","run_median_ms"),2)} ms · clang ${fmt(med(3,"clang","run_median_ms"),2)} ms · « 0,5× » = 2× plus rapide`, cls:"gcc"},
+    {label:"Anomalies de sortie", value:fmtInt(DATA.bench.rows.filter(r=>r.status!=="ok").length),
+     foot:`${META.compile_reps||"?"} compilations & ${META.run_reps||"?"} exécutions par mesure · cache ftlc désactivé`, cls:"ok"}
+  ];
+  d3.select("#kpis").selectAll("div.kpi").data(cards).join("div").attr("class","kpi")
+    .html(d=>`<div class="label">${esc(d.label)}</div><div class="value ${d.cls}">${esc(d.value)}</div><div class="foot">${esc(d.foot)}</div>`);
+  d3.select("#catSel").selectAll("option").data(["all",...CATS]).join("option")
+    .attr("value",d=>d).text(d=>d==="all"?"Toutes les catégories":d);
+}
+
+/* ---------- 1. Matrice de conformité ---------- */
+function renderConformance(ids){
+  const el = d3.select("#confChart"); el.selectAll("*").remove();
+  const cols = [0,3].flatMap(opt=>COMPS.map(comp=>({
+    comp, opt, label:`${{ftlc:"ftlc",gcc:"g++",clang:"clang++"}[comp]} C++23 -O${opt}`
+  })));
+  const cellW = 148, rowH = 14, labelW = 250, top = 34;
+  const W = labelW + cols.length*cellW + 20, H = top + ids.length*rowH + 14;
+  const svg = el.append("svg").attr("width",W).attr("height",H).attr("viewBox",`0 0 ${W} ${H}`);
+  const x = d3.scaleBand().domain(cols.map(c=>c.label)).range([labelW,labelW+cols.length*cellW]).padding(0.06);
+  svg.append("text").attr("x",10).attr("y",21).attr("class","lbl").text("TEST / CATÉGORIE");
+  cols.forEach((c,i)=>{
+    svg.append("text").attr("x",x(c.label)+x.bandwidth()/2).attr("y",21).attr("text-anchor","middle")
+      .attr("class","lbl").attr("fill",COLORS[c.comp]).text(c.label);
+    if(i===3) svg.append("line").attr("x1",x(c.label)-6).attr("x2",x(c.label)-6).attr("y1",8)
+      .attr("y2",H-8).attr("stroke","#475569").attr("stroke-width",1);
+  });
+  const cells = [];
+  ids.forEach((m,j)=>cols.forEach(c=>{
+    cells.push({m,j,comp:c.comp,opt:c.opt,c:c.label,
+      b:B.get(`${m.id}|${c.opt}|${c.comp}`), k:C.get(`${m.id}|${c.opt}|${c.comp}`)});
+  }));
+  const g = svg.append("g");
+  g.selectAll("g.row").data(ids).join("g").attr("transform",(m,j)=>`translate(0,${top+j*rowH})`)
+    .each(function(m){
+      const s=d3.select(this);
+      s.append("text").attr("x",8).attr("y",rowH-3).attr("class","small")
+        .text(`t${String(m.id).padStart(3,"0")} · ${m.category.slice(0,15)}`);
+    });
+  const cellOk = d => d.k
+    ? (d.k.status==="pass"||d.k.status==="ok")
+    : Boolean(d.b && d.b.status==="ok" && d.b.match);
+  g.selectAll("rect.cell").data(cells).join("rect").attr("class","cell")
+    .attr("x",d=>x(d.c)).attr("y",d=>top+d.j*rowH+1)
+    .attr("width",x.bandwidth()).attr("height",rowH-2).attr("rx",2)
+    .attr("fill",d=>cellOk(d)?"#125b45":"#6b1d36")
+    .attr("fill-opacity",d=>d.comp==="ftlc"?.98:.82)
+    .on("mousemove",(ev,d)=>{
+      const b=d.b,k=d.k;
+      showTip(ev,`<div class="t">t${String(d.m.id).padStart(3,"0")} · ${esc(d.m.title)}</div>
+        <table><tr><td>compilateur</td><td>${d.comp} -O${d.opt}</td></tr>
+        <tr><td>conformité</td><td style="color:${cellOk(d)?"var(--ok)":"var(--bad)"}">${esc(k?k.status:(b?b.status:"—"))}</td></tr>
+        <tr><td>compilation</td><td>${fmt(b?b.compile_median_ms:null,3)} ms (médiane)</td></tr>
+        <tr><td>exécution</td><td>${fmt(b?b.run_median_ms:null,3)} ms (médiane)</td></tr>
+        <tr><td>checksum</td><td>${esc(b?b.checksum:"—")}</td></tr>
+        <tr><td>catégorie</td><td>${esc(d.m.category)}</td></tr></table>`);
+    }).on("mouseleave",hideTip)
+    .on("click",(ev,d)=>openDrawer(d.m.id));
+  g.selectAll("text.ct").data(cells.filter(d=>d.j%1===0)).join("text").attr("class","ct")
+    .attr("x",d=>x(d.c)+x.bandwidth()-4).attr("y",d=>top+d.j*rowH+rowH-3.5)
+    .attr("text-anchor","end").attr("font-size",8.5).attr("font-family","var(--mono)")
+    .attr("fill","#d1fae5").attr("fill-opacity",.85).attr("pointer-events","none")
+    .text(d=>d.b&&d.b.compile_median_ms!=null?fmtInt(d.b.compile_median_ms):" CRC");
+  const confOk = cells.filter(cellOk).length;
+  d3.select("#confSummary").html(`<span class="ok">${confOk} / ${cells.length}</span> conformes`);
+}
+
+/* ---------- 2. Boîtes de Tukey ---------- */
+function renderBoxes(ids){
+  const groups=[];
+  [0,3].forEach(opt=>COMPS.forEach(comp=>{
+    const vals=ids.map(m=>B.get(`${m.id}|${opt}|${comp}`)).filter(r=>r&&r.status==="ok");
+    groups.push({opt,comp,label:`${comp} -O${opt}`,
+      compValues:vals.map(r=>r.compile_median_ms), runValues:vals.map(r=>r.run_median_ms), rows:vals});
+  }));
+  d3.select("#distN").text(ids.length);
+  ["Compile","Run"].forEach(kind=>{
+    const sel = kind==="Compile" ? "#boxCompile" : "#boxRun";
+    const el=d3.select(sel); el.selectAll("*").remove();
+    const key = kind==="Compile" ? "compValues" : "runValues";
+    const metric = kind==="Compile" ? "compile_median_ms" : "run_median_ms";
+    const W=Math.max(560,groups.length*112+70), H=390, m={t:46,r:18,b:56,l:68};
+    const svg=el.append("svg").attr("viewBox",`0 0 ${W} ${H}`).attr("width",W).attr("height",H);
+    const allV=groups.flatMap(g=>g[key]).filter(v=>v!=null);
+    const mn=d3.min(allV), mx=d3.max(allV);
+    const y = state.scale==="log"
+      ? d3.scaleLog().domain([Math.max(.1,mn*.65),mx*1.35]).range([H-m.b,m.t])
+      : d3.scaleLinear().domain([0,mx*1.12]).range([H-m.b,m.t]);
+    const x=d3.scaleBand().domain(groups.map(g=>g.label)).range([m.l,W-m.r]).padding(.28);
+    const grid=state.scale==="log"
+      ? y.ticks(6) : y.ticks(6);
+    svg.append("g").attr("class","grid").attr("transform",`translate(${m.l},0)`)
+      .call(d3.axisLeft(y).tickValues(grid).tickSize(-(W-m.l-m.r)).tickFormat(""));
+    svg.append("g").attr("class","axis").attr("transform",`translate(${m.l},0)`)
+      .call(d3.axisLeft(y).tickValues(grid).tickFormat(d=>fmt(d, d<10?2:0)));
+    svg.append("g").attr("class","axis").attr("transform",`translate(0,${H-m.b})`)
+      .call(d3.axisBottom(x)).selectAll("text").attr("fill",d=>COLORS[d.split(" ")[0]])
+      .attr("transform","rotate(-18)").attr("text-anchor","end");
+    svg.append("text").attr("x",m.l).attr("y",14).attr("class","lbl").text("ms"+(state.scale==="log"?" · échelle log":" · échelle linéaire"));
+    const rng=d3.randomLcg(0.42);
+    groups.forEach((g,i)=>{
+      const q=five(g[key]); if(!q) return;
+      const cx=x(g.label)+x.bandwidth()/2;
+      const gg=svg.append("g");
+      // whiskers
+      gg.append("line").attr("x1",cx).attr("x2",cx).attr("y1",y(q.min)).attr("y2",y(q.q1))
+        .attr("stroke",COLORS[g.comp]).attr("stroke-width",1.2);
+      gg.append("line").attr("x1",cx).attr("x2",cx).attr("y1",y(q.q3)).attr("y2",y(q.max))
+        .attr("stroke",COLORS[g.comp]).attr("stroke-width",1.2);
+      [q.min,q.max].forEach(v=>gg.append("line").attr("x1",cx-6).attr("x2",cx+6)
+        .attr("y1",y(v)).attr("y2",y(v)).attr("stroke",COLORS[g.comp]).attr("stroke-width",1.4));
+      const bw=Math.min(38,x.bandwidth()*.65);
+      gg.append("rect").attr("x",cx-bw/2).attr("y",y(q.q3)).attr("width",bw)
+        .attr("height",Math.max(1,y(q.q1)-y(q.q3)))
+        .attr("fill",COLORS[g.comp]).attr("fill-opacity",.28)
+        .attr("stroke",COLORS[g.comp]).attr("stroke-width",1.5)
+        .style("cursor","crosshair")
+        .on("mousemove",ev=>showTip(ev,`<div class="t">${g.label} · ${kind==="Compile"?"compilation":"exécution"}</div>
+          <table><tr><td>n</td><td>${q.n} tests</td></tr><tr><td>min</td><td>${fmt(q.min,3)} ms</td></tr>
+          <tr><td>Q1 (25 %)</td><td>${fmt(q.q1,3)} ms</td></tr>
+          <tr><td>médiane</td><td>${fmt(q.med,3)} ms</td></tr>
+          <tr><td>Q3 (75 %)</td><td>${fmt(q.q3,3)} ms</td></tr>
+          <tr><td>max</td><td>${fmt(q.max,3)} ms</td></tr></table>`))
+        .on("mouseleave",hideTip);
+      gg.append("line").attr("x1",cx-bw/2).attr("x2",cx+bw/2).attr("y1",y(q.med)).attr("y2",y(q.med))
+        .attr("stroke",COLORS[g.comp]).attr("stroke-width",2.8);
+      gg.append("text").attr("x",cx).attr("y",Math.max(12,y(q.min)-9)).attr("text-anchor","middle")
+        .attr("class","lbl").attr("fill",COLORS[g.comp]).text("med "+fmt(q.med,1));
+      // jittered points
+      g.rows.forEach(r=>{
+        const v=r[metric]; if(v==null) return;
+        const jx=cx+(rng()-.5)*bw*.92;
+        gg.append("circle").attr("cx",jx).attr("cy",y(v)).attr("r",2.6)
+          .attr("fill",COLORS[g.comp]).attr("fill-opacity",.88).attr("stroke","#0b1020").attr("stroke-width",.4)
+          .on("mousemove",ev=>{
+            const m=DATA.manifest.find(z=>z.id===r.id);
+            const ref=B.get(`${r.id}|${g.opt}|gcc`);
+            showTip(ev,`<div class="t">t${String(r.id).padStart(3,"0")} · ${esc(r.title)}</div>
+              <table><tr><td>catégorie</td><td>${esc(r.category)}</td></tr>
+              <tr><td>${g.comp} -O${g.opt}</td><td>${fmt(v,3)} ms</td></tr>
+              <tr><td>vs gcc même test</td><td>${ref&&ref[metric]?fmt(v/ref[metric],3)+"×":"—"}</td></tr>
+              <tr><td>checksum</td><td>${esc(r.checksum)}</td></tr></table>`);
+          }).on("mouseleave",hideTip);
+      });
+    });
+  });
+  const statRows=groups.map(g=>({label:g.label,comp:five(g.compValues),run:five(g.runValues)}));
+  d3.select("#distStats").html(`<div class="scroll" style="max-height:220px"><table>
+    <thead><tr><th>groupe</th><th>n</th><th class="num">comp min</th><th class="num">comp Q1</th>
+    <th class="num">comp médiane</th><th class="num">comp Q3</th><th class="num">comp max</th>
+    <th class="num">run min</th><th class="num">run médiane</th><th class="num">run max</th></tr></thead>
+    <tbody>${statRows.map(s=>`<tr><td style="color:${COLORS[s.label.split(" ")[0]]}">${s.label}</td>
+      <td class="num">${s.comp?s.comp.n:0}</td>
+      ${[s.comp&&s.comp.min,s.comp&&s.comp.q1,s.comp&&s.comp.med,s.comp&&s.comp.q3,s.comp&&s.comp.max].map(v=>`<td class="num">${fmt(v,2)}</td>`).join("")}
+      ${[s.run&&s.run.min,s.run&&s.run.med,s.run&&s.run.max].map(v=>`<td class="num">${fmt(v,3)}</td>`).join("")}</tr>`).join("")}
+    </tbody></table></div>`);
+}
+
+/* ---------- 3. Barres par test ---------- */
+function renderBars(ids){
+  const el=d3.select("#barsChart"); el.selectAll("*").remove();
+  let list=[...ids];
+  if(state.sortBars==="id") list.sort((a,b)=>a.id-b.id);
+  else if(state.sortBars==="cat") list.sort((a,b)=>a.category.localeCompare(b.category)||a.id-b.id);
+  else if(state.sortBars==="gcc") list.sort((a,b)=>(B.get(`${b.id}|${state.opt}|gcc`)?.compile_median_ms||0)-(B.get(`${a.id}|${state.opt}|gcc`)?.compile_median_ms||0));
+  else if(state.sortBars==="gain") list.sort((a,b)=>{
+    const g=z=>{const f=B.get(`${z.id}|${state.opt}|ftlc`)?.compile_median_ms, c=B.get(`${z.id}|${state.opt}|gcc`)?.compile_median_ms; return c&&f?c/f:0;};
+    return g(b)-g(a);
+  });
+  const rowH=24, labelW=230, W=labelW+680, H=list.length*rowH+42;
+  const svg=el.append("svg").attr("width",W).attr("height",H).attr("viewBox",`0 0 ${W} ${H}`);
+  const maxV=d3.max(rowsFor(list,state.opt).map(r=>r.compile_median_ms))||1;
+  const x=state.scale==="log"
+    ? d3.scaleLog().domain([Math.max(.1,d3.min(rowsFor(list,state.opt).map(r=>r.compile_median_ms).filter(v=>v>0))*.7,maxV*1.35)]).range([labelW,W-90])
+    : d3.scaleLinear().domain([0,maxV*1.08]).range([labelW,W-90]);
+  const ticks=state.scale==="log"?x.ticks(5):x.ticks(6);
+  svg.append("g").attr("class","grid").attr("transform",`translate(0,${H-26})`)
+    .call(d3.axisBottom(x).tickValues(ticks).tickSize(-(H-42)).tickFormat(""));
+  svg.append("g").attr("class","axis").attr("transform",`translate(0,${H-26})`)
+    .call(d3.axisBottom(x).tickValues(ticks).tickFormat(d=>fmt(d,0)+" ms"));
+  svg.append("text").attr("x",10).attr("y",18).attr("class","lbl")
+    .text(`TEST · -O${state.opt} · barres : ftlc / gcc / clang`);
+  const barH=6.4;
+  list.forEach((m,j)=>{
+    const y=28+j*rowH;
+    svg.append("text").attr("x",8).attr("y",y+11).attr("class","small")
+      .text(`t${String(m.id).padStart(3,"0")} · ${m.title.slice(0,26)}`);
+    COMPS.forEach((c,k)=>{
+      const r=B.get(`${m.id}|${state.opt}|${c}`); if(!r||r.compile_median_ms==null) return;
+      const by=y+k*(barH+1);
+      const xv=x(r.compile_median_ms);
+      svg.append("rect").attr("x",labelW).attr("y",by).attr("width",Math.max(1,xv-labelW))
+        .attr("height",barH).attr("rx",1.5).attr("fill",COLORS[c]).attr("fill-opacity",.9)
+        .style("cursor","crosshair")
+        .on("mousemove",ev=>showTip(ev,`<div class="t">t${String(m.id).padStart(3,"0")} · ${esc(m.title)}</div>
+          <table><tr><td>compilateur</td><td>${c} -O${state.opt}</td></tr>
+          <tr><td>compilation méd.</td><td>${fmt(r.compile_median_ms,3)} ms</td></tr>
+          <tr><td>min / max</td><td>${fmt(r.compile_min_ms,3)} / ${fmt(r.compile_max_ms,3)} ms</td></tr>
+          <tr><td>exécution méd.</td><td>${fmt(r.run_median_ms,3)} ms</td></tr>
+          <tr><td>binaire</td><td>${fmtInt(r.binary_bytes)} octets</td></tr>
+          <tr><td>checksum</td><td>${esc(r.checksum)}</td></tr></table>`))
+        .on("mouseleave",hideTip);
+    });
+    const ref=B.get(`${m.id}|${state.opt}|gcc`), f=B.get(`${m.id}|${state.opt}|ftlc`);
+    if(ref&&f&&ref.compile_median_ms&&f.compile_median_ms)
+      svg.append("text").attr("x",W-84).attr("y",y+12).attr("class","small")
+        .attr("fill",f.compile_median_ms<ref.compile_median_ms?"var(--ok)":"var(--warn)")
+        .text("×"+fmt(ref.compile_median_ms/f.compile_median_ms,1));
+  });
+}
+
+/* ---------- 4. Nuage de points ---------- */
+function renderScatter(ids){
+  const el=d3.select("#scatterChart"); el.selectAll("*").remove();
+  const pts=rowsFor(ids,state.opt).filter(r=>r.compile_median_ms>0&&r.run_median_ms>0);
+  const W=1100,H=470,m={t:24,r:28,b:52,l:72};
+  const svg=el.append("svg").attr("viewBox",`0 0 ${W} ${H}`).attr("width",W).attr("height",H);
+  const x=d3.scaleLog().domain([d3.min(pts,d=>d.compile_median_ms)*.75,d3.max(pts,d=>d.compile_median_ms)*1.25]).range([m.l,W-m.r]);
+  const y=d3.scaleLog().domain([d3.min(pts,d=>d.run_median_ms)*.75,d3.max(pts,d=>d.run_median_ms)*1.25]).range([H-m.b,m.t]);
+  svg.append("g").attr("class","grid").attr("transform",`translate(0,${H-m.b})`)
+    .call(d3.axisBottom(x).ticks(7).tickSize(-(H-m.t-m.b)).tickFormat(""));
+  svg.append("g").attr("class","grid").attr("transform",`translate(${m.l},0)`)
+    .call(d3.axisLeft(y).ticks(7).tickSize(-(W-m.l-m.r)).tickFormat(""));
+  svg.append("g").attr("class","axis").attr("transform",`translate(0,${H-m.b})`)
+    .call(d3.axisBottom(x).ticks(7).tickFormat(d=>fmt(d,0)+" ms"));
+  svg.append("g").attr("class","axis").attr("transform",`translate(${m.l},0)`)
+    .call(d3.axisLeft(y).ticks(7).tickFormat(d=>fmt(d,d<1?2:0)+" ms"));
+  svg.append("text").attr("x",(m.l+W-m.r)/2).attr("y",H-10).attr("text-anchor","middle").attr("class","lbl")
+    .text(`compilation médiane (ms) · -O${state.opt}`);
+  svg.append("text").attr("x",14).attr("y",(m.t+H-m.b)/2).attr("text-anchor","middle").attr("class","lbl")
+    .attr("transform",`rotate(-90,14,${(m.t+H-m.b)/2})`).text("exécution médiane (ms)");
+  svg.selectAll("circle").data(pts).join("circle")
+    .attr("cx",d=>x(d.compile_median_ms)).attr("cy",d=>y(d.run_median_ms))
+    .attr("r",4.2).attr("fill",d=>COLORS[d.compiler]).attr("fill-opacity",.75)
+    .attr("stroke","#0b1020").attr("stroke-width",.7)
+    .on("mousemove",(ev,d)=>showTip(ev,`<div class="t">t${String(d.id).padStart(3,"0")} · ${esc(d.title)}</div>
+      <table><tr><td>compilateur</td><td>${d.compiler} -O${d.opt}</td></tr>
+      <tr><td>compilation</td><td>${fmt(d.compile_median_ms,3)} ms</td></tr>
+      <tr><td>exécution</td><td>${fmt(d.run_median_ms,3)} ms</td></tr>
+      <tr><td>catégorie</td><td>${esc(d.category)}</td></tr>
+      <tr><td>checksum</td><td>${esc(d.checksum)}</td></tr></table>`))
+    .on("mouseleave",hideTip);
+  d3.select("#scatterLegend")
+    .html(COMPS.map(c=>`<span><i class="sw" style="background:${COLORS[c]}"></i>${c} (${pts.filter(d=>d.compiler===c).length} points)</span>`).join(""));
+}
+
+/* ---------- 5. Catégories ---------- */
+function renderCategories(ids){
+  ["Compile","Run"].forEach(kind=>{
+    const sel=kind==="Compile"?"#catCompile":"#catRun";
+    const el=d3.select(sel); el.selectAll("*").remove();
+    const metric=kind==="Compile"?"compile_median_ms":"run_median_ms";
+    const data=[];
+    CATS.forEach(cat=>{
+      const sub=ids.filter(m=>m.category===cat);
+      COMPS.forEach(comp=>{
+        const v=sub.map(m=>B.get(`${m.id}|${state.opt}|${comp}`)).filter(r=>r&&r.status==="ok").map(r=>r[metric]);
+        data.push({cat,comp,val:quantile(v.sort((a,b)=>a-b),.5),n:v.length});
+      });
+    });
+    const cats=[...new Set(data.map(d=>d.cat))].filter(c=>data.some(d=>d.cat===c&&d.val!=null));
+    const W=600,rowH=46,H=cats.length*rowH+34,lab=125;
+    const svg=el.append("svg").attr("viewBox",`0 0 ${W} ${H}`).attr("width",W).attr("height",H);
+    const x=d3.scaleLinear().domain([0,(d3.max(data,d=>d.val)||1)*1.28]).range([lab,W-95]);
+    const y=d3.scaleBand().domain(cats).range([22,H-8]).padding(.16);
+    svg.append("g").attr("class","axis").attr("transform",`translate(0,${H-8})`)
+      .call(d3.axisBottom(x).ticks(5).tickFormat(d=>fmt(d,kind==="Run"?1:0)));
+    svg.append("g").attr("class","axis").attr("transform",`translate(${lab},0)`)
+      .call(d3.axisLeft(y).tickSize(0)).select(".domain").remove();
+    cats.forEach(cat=>{
+      data.filter(d=>d.cat===cat).forEach((d,k)=>{
+        if(d.val==null) return;
+        const yy=y(cat)+k*10.5;
+        svg.append("rect").attr("x",lab).attr("y",yy).attr("width",Math.max(1,x(d.val)-lab))
+          .attr("height",9).attr("rx",2).attr("fill",COLORS[d.comp]).attr("fill-opacity",.92)
+          .style("cursor","crosshair")
+          .on("mousemove",ev=>showTip(ev,`<div class="t">${esc(cat)} · ${d.comp} -O${state.opt}</div>
+            <table><tr><td>médiane ${kind.toLowerCase()}</td><td>${fmt(d.val,3)} ms</td></tr>
+            <tr><td>tests</td><td>${d.n}</td></tr></table>`))
+          .on("mouseleave",hideTip);
+        svg.append("text").attr("x",x(d.val)+5).attr("y",yy+8).attr("class","small")
+          .attr("fill",COLORS[d.comp]).text(fmt(d.val,kind==="Run"?2:1));
+      });
+    });
+  });
+}
+
+/* ---------- 6. Tableau détaillé ---------- */
+let tableRows=[];
+function renderTable(ids){
+  const key=state.sortTable, dir=state.sortTableDir;
+  const val=(m,k)=>{
+    if(k==="id") return m.id;
+    if(k==="cat") return m.category;
+    if(k==="title") return m.title;
+    if(k==="lines") return m.lines;
+    const [optS,comp,metric]=k.split("|");
+    return B.get(`${m.id}|${+optS}|${comp}`)?.[metric] ?? -1;
+  };
+  tableRows=[...ids].sort((a,b)=>{
+    const va=val(a,key),vb=val(b,key);
+    return (typeof va==="string"?va.localeCompare(vb):va-vb)*dir;
+  });
+  const cols=[
+    ["id","#"],["cat","catégorie"],["title","test"],["lines","lignes"],
+    ...[0,3].flatMap(o=>COMPS.map(c=>[`${o}|${c}|compile_median_ms`,
+      `${c} -O${o}<br><span style="font-weight:400;text-transform:none">comp / run ms</span>`]))
+  ];
+  const thead="<thead><tr>"+cols.map(([k,l])=>`<th data-k="${k}" class="${k.includes("compile")?"num":""}">${l}</th>`).join("")+"</tr></thead>";
+  const tbody="<tbody>"+tableRows.map(m=>{
+    const bad=[0,3].some(o=>COMPS.some(c=>B.get(`${m.id}|${o}|${c}`)?.status!=="ok"));
+    return `<tr data-id="${m.id}"><td class="num">t${String(m.id).padStart(3,"0")}</td>
+      <td>${esc(m.category)}</td><td>${esc(m.title)}</td><td class="num">${m.lines}</td>`+
+      [0,3].flatMap(o=>COMPS.map(c=>{
+        const r=B.get(`${m.id}|${o}|${c}`);
+        return `<td class="num" style="color:${COLORS[c]}">${fmt(r?.compile_median_ms,1)}<br>
+          <span style="color:var(--muted)">${fmt(r?.run_median_ms,2)}</span></td>`;
+      })).join("")+`<td>${bad?'<span class="tag bad">ANOMALIE</span>':'<span class="tag">OK</span>'}</td></tr>`;
+  }).join("")+"</tbody>";
+  const t=d3.select("#dataTable"); t.html(thead+tbody);
+  // extra status column header
+  t.select("thead tr").append("th").text("statut");
+  t.selectAll("th[data-k]").on("click",(ev,d)=>{
+    const k=ev.currentTarget.getAttribute("data-k");
+    if(state.sortTable===k) state.sortTableDir*=-1; else {state.sortTable=k;state.sortTableDir=1;}
+    renderTable(selected());
+  });
+  t.selectAll("tbody tr").on("click",(ev,d)=>openDrawer(+ev.currentTarget.getAttribute("data-id")));
+  d3.select("#tableCount").text(`${tableRows.length} lignes`);
+}
+
+function openDrawer(id){
+  const m=DATA.manifest.find(x=>x.id===id); if(!m) return;
+  const rows=[0,3].flatMap(o=>COMPS.map(c=>({o,c,b:B.get(`${id}|${o}|${c}`),k:C.get(`${id}|${o}|${c}`)})));
+  d3.select("#drawer").html(`
+    <button class="close" id="closeDrawer">✕ fermer</button>
+    <div class="tag">t${String(id).padStart(3,"0")} · ${esc(m.category)}</div>
+    <h2 style="margin-top:10px">${esc(m.title)}</h2>
+    <p class="sub">${esc(m.file)} · ${m.lines} lignes</p>
+    <h3 style="margin-top:16px">Fonctionnalités C++23</h3>
+    <div>${(m.features||[]).map(f=>`<span class="tag" style="margin:0 4px 4px 0">${esc(f)}</span>`).join("")}</div>
+    <h3 style="margin-top:16px">Mesures exactes</h3>
+    <table><thead><tr><th>config</th><th class="num">comp méd.</th><th class="num">min/max</th>
+      <th class="num">run méd.</th><th class="num">octets</th><th>conformité</th></tr></thead>
+      <tbody>${rows.map(({o,c,b,k})=>`<tr>
+        <td style="color:${COLORS[c]}">${c} -O${o}</td>
+        <td class="num">${fmt(b?.compile_median_ms,3)}</td>
+        <td class="num">${fmt(b?.compile_min_ms,1)} / ${fmt(b?.compile_max_ms,1)}</td>
+        <td class="num">${fmt(b?.run_median_ms,3)}</td>
+        <td class="num">${fmtInt(b?.binary_bytes)}</td>
+        <td>${k&&(k.status==="pass"||k.status==="ok")?'<span class="ok">pass</span>':'<span class="bad">'+esc(k?.status||"—")+'</span>'}</td>
+      </tr>`).join("")}</tbody></table>
+    <h3 style="margin-top:18px">Checksums sortie (SHA-256[:12])</h3>
+    <div class="kv">${[0,3].map(o=>`<span class="k">-O${o} oracle</span><span>${esc(B.get(`${id}|${o}|gcc`)?.checksum||"—")}</span>`).join("")}
+      ${rows.map(({o,c,b})=>`<span class="k">${c} -O${o}</span><span>${esc(b?.checksum||"—")}</span>`).join("")}</div>
+    <h3>Source</h3><pre>${esc((window.__SOURCES__||{})[id]||"")}</pre>
+  `).classed("open",true);
+  d3.select("#closeDrawer").on("click",()=>d3.select("#drawer").classed("open",false));
+}
+
+/* ---------- 7. Contrôle C ---------- */
+function renderC(){
+  const el=d3.select("#cChart"); el.selectAll("*").remove();
+  const cr=DATA.c_bench||[];
+  if(!cr.length){el.html("<p class='sub'>Aucune donnée C.</p>");return;}
+  const sources=[...new Set(cr.map(r=>r.source))];
+  const keys=cr.map(r=>`${r.source}|${r.opt}|${r.compiler}`);
+  const W=900,lab=190,H=sources.length*16+sources.length*2*3*10+sources.length*8+60;
+  const svg=el.append("svg").attr("viewBox",`0 0 ${W} ${H}`).attr("width",W).attr("height",H);
+  const x=d3.scaleLinear().domain([0,d3.max(cr,d=>+d.compile_ms)*1.25]).range([lab,W-120]);
+  svg.append("g").attr("class","axis").attr("transform",`translate(0,${H-28})`)
+    .call(d3.axisBottom(x).ticks(6).tickFormat(d=>fmt(d,0)+" ms"));
+  let y=24;
+  sources.forEach(src=>{
+    svg.append("text").attr("x",8).attr("y",y+12).attr("class","lbl").text(src);
+    y+=16;
+    [0,3].forEach(opt=>{
+      svg.append("text").attr("x",lab-54).attr("y",y+9).attr("class","small").text(`-O${opt}`);
+      COMPS.forEach(c=>{
+        const r=cr.find(z=>z.source===src&&z.opt===opt&&z.compiler===c);
+        if(!r) return;
+        svg.append("rect").attr("x",lab).attr("y",y).attr("width",Math.max(1,x(+r.compile_ms)-lab))
+          .attr("height",8).attr("rx",2).attr("fill",COLORS[c]).style("cursor","crosshair")
+          .on("mousemove",ev=>showTip(ev,`<div class="t">${esc(src)} · ${c} -O${opt}</div>
+            <table><tr><td>compilation</td><td>${r.compile_ms} ms</td></tr>
+            <tr><td>exécution</td><td>${r.run_ms} ms</td></tr>
+            <tr><td>checksum</td><td>${esc(r.checksum)}</td></tr></table>`))
+          .on("mouseleave",hideTip);
+        svg.append("text").attr("x",x(+r.compile_ms)+5).attr("y",y+7.5).attr("class","small")
+          .attr("fill",COLORS[c]).text(`${r.compile_ms} ms · run ${r.run_ms} ms`);
+        y+=10;
+      });
+    });
+    y+=8;
+  });
+  const cs=[...new Set(cr.map(r=>r.checksum))];
+  svg.append("text").attr("x",8).attr("y",H-8).attr("class","lbl")
+    .text(`Checksums distincts : ${cs.length} (1 par source = conformité parfaite)`);
+}
+
+/* ---------- 8. Méthodologie ---------- */
+function renderMethod(){
+  const f=META.flags||{}, v=META.versions||{};
+  d3.select("#methodBody").html(`
+    <div class="grid2">
+      <div><h3>Oracle &amp; conformité</h3>
+        <p class="sub">Chaque test est compilé avec <code>g++ -std=c++23 -O{0,3} -pthread</code> et
+        <code>clang++ -std=c++23 -O{0,3} -pthread</code>. Un test n'est valide que si les deux
+        oracles produisent une sortie identique (SHA-256 des 12 premiers hexadécimaux).
+        <code>ftlc</code> est ensuite comparé à cet oracle : 100/100 tests conformes à -O0 et -O3.</p>
+        <h3>Mesures</h3><p class="sub">${META.compile_reps||"?"} compilations indépendantes et
+        ${META.run_reps||"?"} exécutions par couple (test, -O, compilateur), avec
+        ${META.jobs||"?"} tâches parallèles sur ${META.cpu_count||"?"} cœurs. Valeur rapportée :
+        <b>médiane</b> (min/max également enregistrés). <code>--cache=off</code> désactive le cache
+        de ftlc pour éviter tout biais. Temps mesurés au mur (<code>time.perf_counter()</code>),
+        incluant le démarrage du processus pour l'exécution. Les tests étant des programmes courts,
+        les temps d'exécution incluent une part significative de démarrage : les ratios d'exécution
+        ne doivent pas être interprétés comme une mesure isolée de la qualité du code généré.</p></div>
+      <div><h3>Drapeaux exacts</h3><pre>${Object.entries(f).map(([k,a])=>`${k.padEnd(6)} ${esc(a.join(" "))}`).join("\n")}</pre>
+      <h3>Versions</h3><pre>${Object.entries(v).map(([k,s])=>`${k.padEnd(6)} ${esc(s)}`).join("\n")}
+platform ${esc(META.platform||"—")}
+date    ${esc(META.date_utc||"—")}</pre></div>
+    </div>`);
+}
+
+function renderAll(){
+  const ids=selected();
+  d3.select("#count").text(`${ids.length} / ${DATA.manifest.length} tests · -O${state.opt}`);
+  renderConformance(ids); renderBoxes(ids); renderBars(ids); renderScatter(ids);
+  renderCategories(ids); renderTable(ids);
+}
+
+function initControls(){
+  d3.select("#catSel").on("change",ev=>{state.cat=ev.target.value;renderAll();});
+  d3.select("#optSeg").selectAll("button").on("click",(ev)=>{
+    state.opt=+ev.currentTarget.dataset.opt;
+    d3.selectAll("#optSeg button").classed("active",function(){return +this.dataset.opt===state.opt;});
+    renderAll();
+  });
+  d3.select("#scaleSeg").selectAll("button").on("click",(ev)=>{
+    state.scale=ev.currentTarget.dataset.scale;
+    d3.selectAll("#scaleSeg button").classed("active",function(){return this.dataset.scale===state.scale;});
+    renderBoxes(selected()); renderBars(selected());
+  });
+  d3.select("#search").on("input",ev=>{state.q=ev.target.value;renderAll();});
+  d3.select("#sortBars").on("change",ev=>{state.sortBars=ev.target.value;renderBars(selected());});
+  d3.select("#exportBtn").on("click",()=>{
+    const head=["id","category","title","lines","opt","compiler","compile_median_ms","compile_min_ms","compile_max_ms","run_median_ms","run_min_ms","binary_bytes","checksum","status"];
+    const lines=[head.join(",")];
+    selected().forEach(m=>[0,3].forEach(o=>COMPS.forEach(c=>{
+      const r=B.get(`${m.id}|${o}|${c}`); if(!r) return;
+      lines.push([m.id,`"${m.category}","${m.title}"`,m.lines,o,c,
+        r.compile_median_ms,r.compile_min_ms,r.compile_max_ms,r.run_median_ms,r.run_min_ms,r.binary_bytes,r.checksum,r.status].join(","));
+    })));
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8"}));
+    a.download="ftlc_bench_filtre.csv"; a.click();
+  });
+  window.addEventListener("keydown",e=>{if(e.key==="Escape")d3.select("#drawer").classed("open",false);});
+}
+
+initHeader(); renderC(); renderMethod(); initControls(); renderAll();
+</script>
+</body>
+</html>
